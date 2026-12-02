@@ -1,0 +1,649 @@
+{
+  "check": "atoms",
+  "ok": false,
+  "failures": [
+    "53 atom(s) name a source id that is not in the pack"
+  ],
+  "warnings": [
+    "pack source(s) with no atoms: ['sni-method', 'W4396628137', 'W4407013152', 'W4409983225', 'W7160826828']"
+  ],
+  "argv": [
+    "parity_check.py",
+    "atoms",
+    "results/gnn-useful-proposal-v1/pack.json",
+    "results/ml-graph-atoms-v1/extraction/atoms.jsonl"
+  ],
+  "checker": {
+    "path": "/Users/altaiavdil/Proga/research/experiments/alien-science/upstream/reports/generation-comparison-review-claude-v1/parity_check.py",
+    "sha256": "5c906309464fbf1252c1654dd5326e37a934da018db701ee543327fd36325f11",
+    "bytes": 80403
+  },
+  "inputs": [
+    {
+      "path": "/Users/altaiavdil/Proga/research/experiments/alien-science/upstream/results/gnn-useful-proposal-v1/pack.json",
+      "sha256": "8aae2d62fd3b56984aace30afdffbee05b45ee30497b39be5175913ec3013a75",
+      "bytes": 28214,
+      "role": "pack"
+    },
+    {
+      "path": "/Users/altaiavdil/Proga/research/experiments/alien-science/upstream/results/ml-graph-atoms-v1/extraction/atoms.jsonl",
+      "sha256": "08544f45e606944f4e1ef7a1ca5998ee84a996df748524365e62a66d4da8fa0c",
+      "bytes": 39148,
+      "role": "records"
+    }
+  ],
+  "match_mode": "pack_chunks",
+  "match_mode_note": "quotes are matched against pack chunk text, adjacent chunks joined by a newline",
+  "declared_chunk_ids_checked": true,
+  "rendered_from_module": null,
+  "rendered_view": null,
+  "exclusions": null,
+  "exclusion_violations": [],
+  "quota": null,
+  "evidence_limits": {
+    "min_evidence": null,
+    "max_evidence": null,
+    "unique_chunks": false,
+    "max_quote_chars": null
+  },
+  "evidence_limit_violations": [],
+  "quotable_chars_per_source": {
+    "sni-method": 16355,
+    "W4396628137": 1618,
+    "W4407013152": 1392,
+    "W4409983225": 1734,
+    "W7160826828": 1425
+  },
+  "fields": {
+    "source": "source_id",
+    "quote_candidates": [
+      "source_quote",
+      "evidence.quote"
+    ],
+    "quote_paths_used": {
+      "source_quote": 53
+    },
+    "id": "id",
+    "hash": "source_hash",
+    "chunk_key": "chunk_id"
+  },
+  "atom_count": 53,
+  "status_counts": {
+    "exact": 0,
+    "whitespace_normalised": 0,
+    "miss": 0,
+    "excluded_overlap": 0,
+    "missing_source_id": 53,
+    "empty_quote": 0,
+    "malformed": 0
+  },
+  "quote_count": 53,
+  "quote_status_counts": {
+    "exact": 0,
+    "whitespace_normalised": 0,
+    "miss": 0,
+    "excluded_overlap": 0,
+    "empty_quote": 0,
+    "source_id_not_in_pack": 53
+  },
+  "declared_chunk_check": {
+    "checked": 0,
+    "not_in_declared_chunk": 0
+  },
+  "exact_matches": 0,
+  "whitespace_normalised_matches": 0,
+  "excluded_overlaps": 0,
+  "not_matched": 53,
+  "unknown_source_ids": {
+    "local:ALzTQUgW8a": 3,
+    "arxiv:2602.04915": 3,
+    "arxiv:2511.05770": 3,
+    "arxiv:2502.01717": 2,
+    "arxiv:2412.15266": 3,
+    "arxiv:2603.02473": 3,
+    "arxiv:2310.11766": 2,
+    "arxiv:2407.15913": 2,
+    "arxiv:2608.24195": 3,
+    "arxiv:2512.09723": 3,
+    "arxiv:2304.04259": 2,
+    "arxiv:2311.11908": 2,
+    "arxiv:2311.17847": 3,
+    "arxiv:2306.08423": 3,
+    "arxiv:2503.01281": 3,
+    "arxiv:2508.08256": 3,
+    "arxiv:2311.14023": 3,
+    "arxiv:2601.07704": 2,
+    "arxiv:2606.28230": 2,
+    "arxiv:2302.07454": 3
+  },
+  "pack_source_ids": [
+    "sni-method",
+    "W4396628137",
+    "W4407013152",
+    "W4409983225",
+    "W7160826828"
+  ],
+  "pack_sources_without_atoms": [
+    "sni-method",
+    "W4396628137",
+    "W4407013152",
+    "W4409983225",
+    "W7160826828"
+  ],
+  "per_source": {
+    "sni-method": {
+      "atoms": 0,
+      "exact": 0,
+      "whitespace_normalised": 0,
+      "miss": 0,
+      "excluded_overlap": 0,
+      "empty_quote": 0,
+      "quotes": 0,
+      "source_chars": 16359,
+      "chars_covered_exact": 0,
+      "chars_covered_exact_or_whitespace": 0,
+      "fraction_covered_exact": 0.0,
+      "fraction_covered_exact_or_whitespace": 0.0
+    },
+    "W4396628137": {
+      "atoms": 0,
+      "exact": 0,
+      "whitespace_normalised": 0,
+      "miss": 0,
+      "excluded_overlap": 0,
+      "empty_quote": 0,
+      "quotes": 0,
+      "source_chars": 1618,
+      "chars_covered_exact": 0,
+      "chars_covered_exact_or_whitespace": 0,
+      "fraction_covered_exact": 0.0,
+      "fraction_covered_exact_or_whitespace": 0.0
+    },
+    "W4407013152": {
+      "atoms": 0,
+      "exact": 0,
+      "whitespace_normalised": 0,
+      "miss": 0,
+      "excluded_overlap": 0,
+      "empty_quote": 0,
+      "quotes": 0,
+      "source_chars": 1392,
+      "chars_covered_exact": 0,
+      "chars_covered_exact_or_whitespace": 0,
+      "fraction_covered_exact": 0.0,
+      "fraction_covered_exact_or_whitespace": 0.0
+    },
+    "W4409983225": {
+      "atoms": 0,
+      "exact": 0,
+      "whitespace_normalised": 0,
+      "miss": 0,
+      "excluded_overlap": 0,
+      "empty_quote": 0,
+      "quotes": 0,
+      "source_chars": 1734,
+      "chars_covered_exact": 0,
+      "chars_covered_exact_or_whitespace": 0,
+      "fraction_covered_exact": 0.0,
+      "fraction_covered_exact_or_whitespace": 0.0
+    },
+    "W7160826828": {
+      "atoms": 0,
+      "exact": 0,
+      "whitespace_normalised": 0,
+      "miss": 0,
+      "excluded_overlap": 0,
+      "empty_quote": 0,
+      "quotes": 0,
+      "source_chars": 1425,
+      "chars_covered_exact": 0,
+      "chars_covered_exact_or_whitespace": 0,
+      "fraction_covered_exact": 0.0,
+      "fraction_covered_exact_or_whitespace": 0.0
+    }
+  },
+  "coverage": {
+    "pack_chars": 22528,
+    "chars_covered_exact": 0,
+    "fraction_covered_exact": 0.0,
+    "chars_covered_exact_or_whitespace": 0,
+    "fraction_covered_exact_or_whitespace": 0.0,
+    "note": "union of accepted quote spans; denominator is the matched text (pack chunk text plus the newlines joining adjacent chunks, or the rendered-view files), exclusions not subtracted"
+  },
+  "quote_chars": {
+    "min": 53,
+    "median": 162,
+    "max": 360,
+    "total": 8765
+  },
+  "source_hash_check": {
+    "checked": 0,
+    "mismatched": 0
+  },
+  "atoms": [
+    {
+      "record": "line 1",
+      "source_id": "local:ALzTQUgW8a",
+      "evidence_count": 1,
+      "status": "missing_source_id",
+      "quote_chars": 171,
+      "quote_found_in_pack_sources": []
+    },
+    {
+      "record": "line 2",
+      "source_id": "local:ALzTQUgW8a",
+      "evidence_count": 1,
+      "status": "missing_source_id",
+      "quote_chars": 180,
+      "quote_found_in_pack_sources": []
+    },
+    {
+      "record": "line 3",
+      "source_id": "local:ALzTQUgW8a",
+      "evidence_count": 1,
+      "status": "missing_source_id",
+      "quote_chars": 204,
+      "quote_found_in_pack_sources": []
+    },
+    {
+      "record": "line 4",
+      "source_id": "arxiv:2602.04915",
+      "evidence_count": 1,
+      "status": "missing_source_id",
+      "quote_chars": 193,
+      "quote_found_in_pack_sources": []
+    },
+    {
+      "record": "line 5",
+      "source_id": "arxiv:2602.04915",
+      "evidence_count": 1,
+      "status": "missing_source_id",
+      "quote_chars": 226,
+      "quote_found_in_pack_sources": []
+    },
+    {
+      "record": "line 6",
+      "source_id": "arxiv:2602.04915",
+      "evidence_count": 1,
+      "status": "missing_source_id",
+      "quote_chars": 254,
+      "quote_found_in_pack_sources": []
+    },
+    {
+      "record": "line 7",
+      "source_id": "arxiv:2511.05770",
+      "evidence_count": 1,
+      "status": "missing_source_id",
+      "quote_chars": 162,
+      "quote_found_in_pack_sources": []
+    },
+    {
+      "record": "line 8",
+      "source_id": "arxiv:2511.05770",
+      "evidence_count": 1,
+      "status": "missing_source_id",
+      "quote_chars": 199,
+      "quote_found_in_pack_sources": []
+    },
+    {
+      "record": "line 9",
+      "source_id": "arxiv:2511.05770",
+      "evidence_count": 1,
+      "status": "missing_source_id",
+      "quote_chars": 151,
+      "quote_found_in_pack_sources": []
+    },
+    {
+      "record": "line 10",
+      "source_id": "arxiv:2502.01717",
+      "evidence_count": 1,
+      "status": "missing_source_id",
+      "quote_chars": 189,
+      "quote_found_in_pack_sources": []
+    },
+    {
+      "record": "line 11",
+      "source_id": "arxiv:2502.01717",
+      "evidence_count": 1,
+      "status": "missing_source_id",
+      "quote_chars": 160,
+      "quote_found_in_pack_sources": []
+    },
+    {
+      "record": "line 12",
+      "source_id": "arxiv:2412.15266",
+      "evidence_count": 1,
+      "status": "missing_source_id",
+      "quote_chars": 101,
+      "quote_found_in_pack_sources": []
+    },
+    {
+      "record": "line 13",
+      "source_id": "arxiv:2412.15266",
+      "evidence_count": 1,
+      "status": "missing_source_id",
+      "quote_chars": 83,
+      "quote_found_in_pack_sources": []
+    },
+    {
+      "record": "line 14",
+      "source_id": "arxiv:2412.15266",
+      "evidence_count": 1,
+      "status": "missing_source_id",
+      "quote_chars": 165,
+      "quote_found_in_pack_sources": []
+    },
+    {
+      "record": "line 15",
+      "source_id": "arxiv:2603.02473",
+      "evidence_count": 1,
+      "status": "missing_source_id",
+      "quote_chars": 159,
+      "quote_found_in_pack_sources": []
+    },
+    {
+      "record": "line 16",
+      "source_id": "arxiv:2603.02473",
+      "evidence_count": 1,
+      "status": "missing_source_id",
+      "quote_chars": 103,
+      "quote_found_in_pack_sources": []
+    },
+    {
+      "record": "line 17",
+      "source_id": "arxiv:2603.02473",
+      "evidence_count": 1,
+      "status": "missing_source_id",
+      "quote_chars": 120,
+      "quote_found_in_pack_sources": []
+    },
+    {
+      "record": "line 18",
+      "source_id": "arxiv:2310.11766",
+      "evidence_count": 1,
+      "status": "missing_source_id",
+      "quote_chars": 220,
+      "quote_found_in_pack_sources": []
+    },
+    {
+      "record": "line 19",
+      "source_id": "arxiv:2310.11766",
+      "evidence_count": 1,
+      "status": "missing_source_id",
+      "quote_chars": 112,
+      "quote_found_in_pack_sources": []
+    },
+    {
+      "record": "line 20",
+      "source_id": "arxiv:2407.15913",
+      "evidence_count": 1,
+      "status": "missing_source_id",
+      "quote_chars": 160,
+      "quote_found_in_pack_sources": []
+    },
+    {
+      "record": "line 21",
+      "source_id": "arxiv:2407.15913",
+      "evidence_count": 1,
+      "status": "missing_source_id",
+      "quote_chars": 91,
+      "quote_found_in_pack_sources": []
+    },
+    {
+      "record": "line 22",
+      "source_id": "arxiv:2608.24195",
+      "evidence_count": 1,
+      "status": "missing_source_id",
+      "quote_chars": 215,
+      "quote_found_in_pack_sources": []
+    },
+    {
+      "record": "line 23",
+      "source_id": "arxiv:2608.24195",
+      "evidence_count": 1,
+      "status": "missing_source_id",
+      "quote_chars": 164,
+      "quote_found_in_pack_sources": []
+    },
+    {
+      "record": "line 24",
+      "source_id": "arxiv:2608.24195",
+      "evidence_count": 1,
+      "status": "missing_source_id",
+      "quote_chars": 322,
+      "quote_found_in_pack_sources": []
+    },
+    {
+      "record": "line 25",
+      "source_id": "arxiv:2512.09723",
+      "evidence_count": 1,
+      "status": "missing_source_id",
+      "quote_chars": 119,
+      "quote_found_in_pack_sources": []
+    },
+    {
+      "record": "line 26",
+      "source_id": "arxiv:2512.09723",
+      "evidence_count": 1,
+      "status": "missing_source_id",
+      "quote_chars": 212,
+      "quote_found_in_pack_sources": []
+    },
+    {
+      "record": "line 27",
+      "source_id": "arxiv:2512.09723",
+      "evidence_count": 1,
+      "status": "missing_source_id",
+      "quote_chars": 116,
+      "quote_found_in_pack_sources": []
+    },
+    {
+      "record": "line 28",
+      "source_id": "arxiv:2304.04259",
+      "evidence_count": 1,
+      "status": "missing_source_id",
+      "quote_chars": 201,
+      "quote_found_in_pack_sources": []
+    },
+    {
+      "record": "line 29",
+      "source_id": "arxiv:2304.04259",
+      "evidence_count": 1,
+      "status": "missing_source_id",
+      "quote_chars": 230,
+      "quote_found_in_pack_sources": []
+    },
+    {
+      "record": "line 30",
+      "source_id": "arxiv:2311.11908",
+      "evidence_count": 1,
+      "status": "missing_source_id",
+      "quote_chars": 178,
+      "quote_found_in_pack_sources": []
+    },
+    {
+      "record": "line 31",
+      "source_id": "arxiv:2311.11908",
+      "evidence_count": 1,
+      "status": "missing_source_id",
+      "quote_chars": 197,
+      "quote_found_in_pack_sources": []
+    },
+    {
+      "record": "line 32",
+      "source_id": "arxiv:2311.17847",
+      "evidence_count": 1,
+      "status": "missing_source_id",
+      "quote_chars": 136,
+      "quote_found_in_pack_sources": []
+    },
+    {
+      "record": "line 33",
+      "source_id": "arxiv:2311.17847",
+      "evidence_count": 1,
+      "status": "missing_source_id",
+      "quote_chars": 104,
+      "quote_found_in_pack_sources": []
+    },
+    {
+      "record": "line 34",
+      "source_id": "arxiv:2311.17847",
+      "evidence_count": 1,
+      "status": "missing_source_id",
+      "quote_chars": 98,
+      "quote_found_in_pack_sources": []
+    },
+    {
+      "record": "line 35",
+      "source_id": "arxiv:2306.08423",
+      "evidence_count": 1,
+      "status": "missing_source_id",
+      "quote_chars": 144,
+      "quote_found_in_pack_sources": []
+    },
+    {
+      "record": "line 36",
+      "source_id": "arxiv:2306.08423",
+      "evidence_count": 1,
+      "status": "missing_source_id",
+      "quote_chars": 122,
+      "quote_found_in_pack_sources": []
+    },
+    {
+      "record": "line 37",
+      "source_id": "arxiv:2306.08423",
+      "evidence_count": 1,
+      "status": "missing_source_id",
+      "quote_chars": 109,
+      "quote_found_in_pack_sources": []
+    },
+    {
+      "record": "line 38",
+      "source_id": "arxiv:2503.01281",
+      "evidence_count": 1,
+      "status": "missing_source_id",
+      "quote_chars": 133,
+      "quote_found_in_pack_sources": []
+    },
+    {
+      "record": "line 39",
+      "source_id": "arxiv:2503.01281",
+      "evidence_count": 1,
+      "status": "missing_source_id",
+      "quote_chars": 177,
+      "quote_found_in_pack_sources": []
+    },
+    {
+      "record": "line 40",
+      "source_id": "arxiv:2503.01281",
+      "evidence_count": 1,
+      "status": "missing_source_id",
+      "quote_chars": 53,
+      "quote_found_in_pack_sources": []
+    },
+    {
+      "record": "line 41",
+      "source_id": "arxiv:2508.08256",
+      "evidence_count": 1,
+      "status": "missing_source_id",
+      "quote_chars": 152,
+      "quote_found_in_pack_sources": []
+    },
+    {
+      "record": "line 42",
+      "source_id": "arxiv:2508.08256",
+      "evidence_count": 1,
+      "status": "missing_source_id",
+      "quote_chars": 118,
+      "quote_found_in_pack_sources": []
+    },
+    {
+      "record": "line 43",
+      "source_id": "arxiv:2508.08256",
+      "evidence_count": 1,
+      "status": "missing_source_id",
+      "quote_chars": 160,
+      "quote_found_in_pack_sources": []
+    },
+    {
+      "record": "line 44",
+      "source_id": "arxiv:2311.14023",
+      "evidence_count": 1,
+      "status": "missing_source_id",
+      "quote_chars": 209,
+      "quote_found_in_pack_sources": []
+    },
+    {
+      "record": "line 45",
+      "source_id": "arxiv:2311.14023",
+      "evidence_count": 1,
+      "status": "missing_source_id",
+      "quote_chars": 148,
+      "quote_found_in_pack_sources": []
+    },
+    {
+      "record": "line 46",
+      "source_id": "arxiv:2311.14023",
+      "evidence_count": 1,
+      "status": "missing_source_id",
+      "quote_chars": 159,
+      "quote_found_in_pack_sources": []
+    },
+    {
+      "record": "line 47",
+      "source_id": "arxiv:2601.07704",
+      "evidence_count": 1,
+      "status": "missing_source_id",
+      "quote_chars": 175,
+      "quote_found_in_pack_sources": []
+    },
+    {
+      "record": "line 48",
+      "source_id": "arxiv:2601.07704",
+      "evidence_count": 1,
+      "status": "missing_source_id",
+      "quote_chars": 182,
+      "quote_found_in_pack_sources": []
+    },
+    {
+      "record": "line 49",
+      "source_id": "arxiv:2606.28230",
+      "evidence_count": 1,
+      "status": "missing_source_id",
+      "quote_chars": 188,
+      "quote_found_in_pack_sources": []
+    },
+    {
+      "record": "line 50",
+      "source_id": "arxiv:2606.28230",
+      "evidence_count": 1,
+      "status": "missing_source_id",
+      "quote_chars": 360,
+      "quote_found_in_pack_sources": []
+    },
+    {
+      "record": "line 51",
+      "source_id": "arxiv:2302.07454",
+      "evidence_count": 1,
+      "status": "missing_source_id",
+      "quote_chars": 211,
+      "quote_found_in_pack_sources": []
+    },
+    {
+      "record": "line 52",
+      "source_id": "arxiv:2302.07454",
+      "evidence_count": 1,
+      "status": "missing_source_id",
+      "quote_chars": 104,
+      "quote_found_in_pack_sources": []
+    },
+    {
+      "record": "line 53",
+      "source_id": "arxiv:2302.07454",
+      "evidence_count": 1,
+      "status": "missing_source_id",
+      "quote_chars": 166,
+      "quote_found_in_pack_sources": []
+    }
+  ]
+}

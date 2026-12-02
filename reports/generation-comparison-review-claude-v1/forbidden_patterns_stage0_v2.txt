@@ -1,0 +1,50 @@
+# Version 2 of the stage-0 pattern list, for plans from commit b2d9f7c onward.
+# From that commit the task text deliberately NAMES the primary comparator
+# ("averages the last two observed states"), identically in every condition.
+# The two patterns that matched a bare description of that comparator are
+# therefore removed here; forbidden_patterns_stage0.txt is kept unchanged.
+# Still forbidden: every measured figure, the internal control names, and any
+# statement about what beats, loses to or improves on hold.
+# Removed:  \bmean\s+of\s+(the\s+)?last\s+two
+#           \baverag\w*\s+(of\s+)?(the\s+)?(last|previous)\s+two
+
+# Additional forbidden patterns: results of the development control screen
+# ("stage 0", 2026-11-18) and of the comparator amendment. Use together with
+# forbidden_patterns.txt:  --also-forbid forbidden_patterns_stage0.txt
+# One Python regex per line, case-insensitive; blank and '#' lines ignored.
+# Sources: reports/generation-comparison-v2/stage0-findings.md,
+# comparator-amendment.md, control-selection.json (commit 7588aca).
+
+# Measured differences from hold, in points, and their paired SDs
+(?<![\d.])1\.638\d*(?!\d)
+(?<![\d.])1\.64(?!\d)
+(?<![\d.])1\.249(?!\d)
+(?<![\d.])0?\.945(?!\d)
+(?<![\d.])1\.108(?!\d)
+(?<![\d.])2\.217(?!\d)
+(?<![\d.])1\.621(?!\d)
+(?<![\d.])1\.115(?!\d)
+(?<![\d.])1\.599(?!\d)
+(?<![\d.])0?\.782(?!\d)
+(?<![\d.])1\.821(?!\d)
+(?<![\d.])2\.56(?!\d)
+(?<![\d.])0?\.58\s+(percentage\s+)?points?
+(?<![\d.])0?\.66\s+(percentage\s+)?points?
+
+# Which control won, and the names used for the controls and the screen
+\bmean[\s_-]*sync
+\bcapped\s+gain
+\bexact[\s-]+detached
+\bG1\b
+\bstage[\s-]?0\b
+\bcontrol\s+screen
+\bcontrol[\s_-]+selection
+\blinear[\s_-]+control
+
+# Conclusions about what works
+\b(averag|damp|smooth)\w*\b.{0,80}\b(beats?|wins?|outperforms?|better\s+than|competition\s+to)\b.{0,40}\bhold
+\bbeats?\s+hold\b
+\bhold\b.{0,60}\b(loses?|is\s+beaten|underperforms?)
+\bpositive\s+(gain|extrapolation)\b.{0,80}\b(loses?|worse|hurts?|fails?|negative)
+\bextrapolat\w*\b.{0,60}\b(loses?|worse|hurts?|fails?)
+\bnegative\s+gain\b.{0,60}\b(wins?|better|improves?|helps?)

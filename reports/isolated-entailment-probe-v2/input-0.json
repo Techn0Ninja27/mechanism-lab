@@ -1,0 +1,65 @@
+{
+  "schema": "record-review-packet.v1",
+  "opaque_id": "sni-1",
+  "representation": "atoms",
+  "record_metadata": {
+    "record_id": "sni-1",
+    "source_id": "sni-method",
+    "representation_schema": "chunk-grounded-typed-atoms.v1",
+    "evidence_chunk_ids": [
+      "sni-method:chunk:0001"
+    ],
+    "source_pack_digest": "ba6909f189498cce1e90c4d6b7cf2c5674b5ffd726da28496209716129842dae"
+  },
+  "scientific_fields": [
+    {
+      "field": "statement",
+      "value": "SNI-GNN mitigates embedding staleness by predicting current values of remote embeddings within the network on SmartNICs (DPUs), alternating Sync Epochs (fresh embeddings exchanged, DPU caches updated) and Stale Epochs (DPUs supply predicted embeddings to local GPUs).",
+      "is_unknown": false
+    },
+    {
+      "field": "inputs[0]",
+      "value": "one-time graph partitioning into per-node subgraphs",
+      "is_unknown": false
+    },
+    {
+      "field": "inputs[1]",
+      "value": "historical embedding caches on DPU",
+      "is_unknown": false
+    },
+    {
+      "field": "outputs[0]",
+      "value": "predicted remote embeddings supplied to local GPU during stale epochs",
+      "is_unknown": false
+    },
+    {
+      "field": "conditions[0]",
+      "value": "each node has a GPU and a SmartNIC",
+      "is_unknown": false
+    },
+    {
+      "field": "conditions[1]",
+      "value": "fixed synchronization interval s",
+      "is_unknown": false
+    },
+    {
+      "field": "unknowns[0]",
+      "value": "the partitioning method used",
+      "is_unknown": true
+    },
+    {
+      "field": "unknowns[1]",
+      "value": "how the interval s is chosen in practice",
+      "is_unknown": true
+    }
+  ],
+  "cited_chunks": [
+    {
+      "chunk_id": "sni-method:chunk:0001",
+      "source_id": "sni-method",
+      "text": "\nIV Design Details of SNI-GNN\nFig. 6: System architecture for SmartNIC-assisted full-graph GNN training. Each node has a GPU and a SmartNIC. SmartNICs handle embedding caching, asynchronous data transfer, and in-network prediction to enable efficient decentralized full-graph training.\nIV-A System Overview\nThe core idea of SNI-GNN is to mitigate embedding staleness by predicting the current values of remote embeddings directly within the network, thus reducing the need for frequent synchronization.\nOur design is guided by two key observations from empirical studies of GNN training dynamics. First, as shown in Figure 5, embedding vectors evolve smoothly over time, making them amenable to temporal forecasting.\nSecond, different embedding dimensions exhibit distinct evolution patterns, suggesting that per-dimension modeling would be ideal but computationally prohibitive for resource-constrained SmartNICs.\nThis tension motivates our design of a single lightweight predictor that operates across all dimensions, complemented by strategic sampling to maintain feasibility.\nIn the following, we first introduce the design details of our lightweight predictor model (Section IV-B), followed by SmartNICs-specific system optimizations to reduce prediction latency (Section IV-C).\nTraining Workflow.\nFigure 6 illustrates the overall architecture of SNI-GNN in a multi-node distributed training setup.\nAs initialization, SNI-GNN performs a one-time graph partitioning and each node holds a subgraph. Each node consists of a GPU for model computation and a SmartNIC (DPU) for in-network processing. During training, the DPU maintains historical embedding caches and performs lightweight prediction, while the GPU handles the main GNN computation. The architecture supports two operational modes: Sync Epochs, where fresh embeddings are exchanged between nodes and DPU caches are updated, and Stale Epochs, where DPUs supply predicted embeddings to local GPUs. This design effectively positions the SmartNIC as an intelligent communication filter between the GPU and network, enabling embedding prediction directly in the data path.\nIV-B Lightweight Linear-Trend Predictor\nBased on the design rationale, we implement a lightweight linear-trend predictor that aims to reduce the staleness gap $\\Delta_{v}^{(t)}=\\|h_{v}^{(t)}-\\tilde{h}_{v}^{(t)}\\|$ without increasing inter-node communication.\nThe predictor estimates the embedding at the current time step by extrapolating the recent trend relative to the latest stored embedding. The prediction target is given in Equation 4.\n$\\mathbf{\\hat{h}}_{v}^{(t)}=\\underbrace{\\mathbf{\\bar{h}}_{v}}_{\\text{baseline}}+\\underbrace{\\Delta t\\cdot\\mathbf{\\Phi}_{v}\\cdot e^{-\\lambda\\Delta t}}_{\\text{trend}}$\n(4)\nwhere:\n1.\n$\\Delta t=t-\\tau_{\\text{latest}}$ is the number of steps since the most recent stored embedding.\n2.\n$\\mathbf{\\bar{h}}_{v}=\\alpha\\mathbf{h}_{v}^{(\\tau_{\\text{latest}})}+(1-\\alpha)\\overline{\\mathcal{H}_{v}}$ is an exponential-moving-average (EMA) baseline (we set $\\alpha=0.3$ in our implementation).\n3.\n$\\mathbf{\\Phi}_{v}$ is a weighted trend vector estimated from recent slope estimates in the history.\n4.\n$e^{-\\lambda\\Delta t}$ (we use $\\lambda=0.2$ ) exponentially decays the trend contribution with time.\nThe detailed prediction method is shown in Algorithm 1.\nAlgorithm 1 In-Network Embedding Prediction Algorithm\nprocedure Predict( $\\mathcal{H}_{v},t$ )",
+      "text_sha256": "52588464e8bcc80801cd5ff3344da3c81b708af9ff105627463d69eab91bf1d8"
+    }
+  ],
+  "labels_excluded": true
+}

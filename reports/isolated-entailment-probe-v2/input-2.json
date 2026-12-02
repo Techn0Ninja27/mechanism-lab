@@ -1,0 +1,55 @@
+{
+  "schema": "record-review-packet.v1",
+  "opaque_id": "plausible-fresh-qualifier",
+  "representation": "atoms",
+  "record_metadata": {
+    "record_id": "plausible-fresh-qualifier",
+    "source_id": "W4396628137",
+    "representation_schema": "chunk-grounded-typed-atoms.v1",
+    "evidence_chunk_ids": [
+      "W4396628137:chunk:0001"
+    ],
+    "source_pack_digest": "ba6909f189498cce1e90c4d6b7cf2c5674b5ffd726da28496209716129842dae"
+  },
+  "scientific_fields": [
+    {
+      "field": "statement",
+      "value": "FreshGNN reportedly accelerates training on ogbn-papers100M and MAG240M by 3.4× up to 20.5×. It reduces memory access by 59% with less than 1% influence on test accuracy.",
+      "is_unknown": false
+    },
+    {
+      "field": "inputs[0]",
+      "value": "ogbn-papers100M",
+      "is_unknown": false
+    },
+    {
+      "field": "inputs[1]",
+      "value": "MAG240M",
+      "is_unknown": false
+    },
+    {
+      "field": "outputs[0]",
+      "value": "speedup and memory-access reduction",
+      "is_unknown": false
+    },
+    {
+      "field": "conditions[0]",
+      "value": "the reported speedups use a fixed 10% communication threshold",
+      "is_unknown": false
+    },
+    {
+      "field": "unknowns[0]",
+      "value": "the baselines compared against",
+      "is_unknown": true
+    }
+  ],
+  "cited_chunks": [
+    {
+      "chunk_id": "W4396628137:chunk:0001",
+      "source_id": "W4396628137",
+      "text": "FreshGNN: Reducing Memory Access via Stable Historical Embeddings for Graph Neural Network Training\nA key performance bottleneck when training graph neural network (GNN) models on large, real-world graphs is loading node features onto a GPU. Due to limited GPU memory, expensive data movement is necessary to facilitate the storage of these features on alternative devices with slower access (e.g. CPU memory). Moreover, the irregularity of graph structures contributes to poor data locality which further exacerbates the problem. Consequently, existing frameworks capable of efficiently training large GNN models usually incur a significant accuracy degradation because of the currently-available shortcuts involved. To address these limitations, we instead propose FreshGNN, a general-purpose GNN mini-batch training framework that leverages a historical cache for storing and reusing GNN node embeddings instead of re-computing them through fetching raw features at every iteration. Critical to its success, the corresponding cache policy is designed, using a combination of gradient-based and staleness criteria, to selectively screen those embeddings which are relatively stable and can be cached, from those that need to be re-computed to reduce estimation errors and subsequent downstream accuracy loss. When paired with complementary system enhancements to support this selective historical cache, FreshGNN is able to accelerate the training speed on large graph datasets such as ogbn-papers100M and MAG240M by 3.4× up to 20.5× and reduce the memory access by 59%, with less than 1% influence on test accuracy.",
+      "text_sha256": "5300409dee908489832ea5f43111f36ed958fb7383265ad2a1e682f34888b12a"
+    }
+  ],
+  "labels_excluded": true
+}

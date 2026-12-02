@@ -1,0 +1,24 @@
+# Statements a campaign-2 preparation prompt must make, one per validator rule
+# (scripts/prepare_matched_representations.py and prepare_chunk_representations.py
+# at commit 63c8e24). Used with:  prep-prompts ... --must-state THIS_FILE
+# Format:  label :: case-insensitive regex searched in the instruction text.
+# A rule the validator enforces but the prompt does not state can get a paid
+# draw rejected for a reason the model was never given.
+exactly 12 records :: exactly\s+12
+per-source quota :: quotas?\s*\{
+top-level key shown :: \{"(atoms|distillations)":\[
+exact record keys :: exactly\s+id,\s*source_id
+return only JSON :: only\s+JSON
+evidence objects have exactly chunk_id and quote :: exactly\s+chunk_id\s+and\s+quote
+1 to 4 evidence entries :: 1\s*(–|-|to)\s*4
+no chunk cited twice in one record (unique chunk IDs) :: unique\s+chunk|distinct\s+chunk|one\s+quote\s+per\s+chunk|chunk(_id|\s+id)?s?\b.{0,40}\b(once|unique|distinct|not\s+repeat)|(different|separate)\s+chunk
+quote at most 800 characters :: 800\s+characters
+quotes are exact :: exact\s+(quotes?|pointers?|substring)
+record IDs unique :: \bIDs?\b.{0,60}\bunique|\bunique\b.{0,30}\bIDs?\b
+record IDs nonempty, at most 100 characters :: IDs?\b.{0,80}100\s+characters
+lists hold at most 8 items :: (at\s+most|up\s+to|no\s+more\s+than|<=|≤)\s*8\b|\b8\s+(items|strings|entries)
+list items nonempty, at most 800 characters :: list\s+item.{0,60}800
+main text at most 2400 characters :: 2400\s+characters
+main text nonempty :: (statements?|summar(y|ies)|text\s+fields?)\b.{0,60}\bnon-?empty|non-?empty\b.{0,40}\b(statements?|summar(y|ies)|text\s+fields?)
+hard byte cap 24000 :: 24000
+soft byte target 18000 :: 18000

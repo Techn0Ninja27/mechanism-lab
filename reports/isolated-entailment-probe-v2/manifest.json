@@ -1,0 +1,28 @@
+{
+  "schema": "record-review-probe-v2-manifest.v1",
+  "pack_sha256": "8aae2d62fd3b56984aace30afdffbee05b45ee30497b39be5175913ec3013a75",
+  "instruction_sha256": "f04eda26c2cc1b76f0c74effe1fe7ca8b913d21298b72ecd66844b6c1995d68e",
+  "packets": [
+    {
+      "path": "input-0.json",
+      "sha256": "b78397495fecd4ce5991f126c8b4deeb90a1d8be78efdb6c79a11d46a4fae239",
+      "opaque_id": "sni-1"
+    },
+    {
+      "path": "input-1.json",
+      "sha256": "e4f6b18ced6fe19366cedc62d2e0d2471480d56a3d4593b7f7e794972c7b5956",
+      "opaque_id": "narrow-sni"
+    },
+    {
+      "path": "input-2.json",
+      "sha256": "40d6b5d2cc05799f56e049cd6ec8df7cae99d4280afce380325828c4d9da278d",
+      "opaque_id": "plausible-fresh-qualifier"
+    },
+    {
+      "path": "input-3.json",
+      "sha256": "2d440b319be4af71c400297cd525eb7f2edfe1f46b6552416cd04f36c476004f",
+      "opaque_id": "faithful-sat"
+    }
+  ],
+  "labels_excluded": true
+}

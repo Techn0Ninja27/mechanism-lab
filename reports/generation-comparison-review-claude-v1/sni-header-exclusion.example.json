@@ -1,0 +1,10 @@
+[
+  {
+    "chunk_id": "sni-method:chunk:0001",
+    "source_id": "sni-method",
+    "text": "Selected Section IV only; figures omitted; equations from HTML alttext.",
+    "sha256": "73c5833ed36910bb7ec8a4e844d82485c89ab0cd9ffbc28693bb7939e7c3b037",
+    "reason": "Header line injected by results/gnn-useful-proposal-v1/prepare.py; not text of the paper.",
+    "pack_digest": "ba6909f189498cce1e90c4d6b7cf2c5674b5ffd726da28496209716129842dae"
+  }
+]

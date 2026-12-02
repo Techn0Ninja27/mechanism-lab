@@ -1,0 +1,40 @@
+{
+  "schema": "record-review-packet.v1",
+  "opaque_id": "faithful-sat",
+  "representation": "distillations",
+  "record_metadata": {
+    "record_id": "faithful-sat",
+    "source_id": "W4409983225",
+    "representation_schema": "chunk-grounded-distillations.v1",
+    "evidence_chunk_ids": [
+      "W4409983225:chunk:0001"
+    ],
+    "source_pack_digest": "ba6909f189498cce1e90c4d6b7cf2c5674b5ffd726da28496209716129842dae"
+  },
+  "scientific_fields": [
+    {
+      "field": "summary",
+      "value": "SAT (Staleness-Alleviated Training) treats the problem of cached historical embeddings, which carry staleness and convergence issues, in distributed GNN training. It models embedding evolution as a temporal graph and predicts future embeddings to reduce staleness adaptively.",
+      "is_unknown": false
+    },
+    {
+      "field": "unknowns[0]",
+      "value": "The predictor architecture is not detailed in the abstract.",
+      "is_unknown": true
+    },
+    {
+      "field": "unknowns[1]",
+      "value": "Specific datasets and numbers are not given.",
+      "is_unknown": true
+    }
+  ],
+  "cited_chunks": [
+    {
+      "chunk_id": "W4409983225:chunk:0001",
+      "source_id": "W4409983225",
+      "text": "Staleness-Alleviated Distributed GNN Training via Online Dynamic-Embedding Prediction\nDespite the recent success of Graph Neural Networks (GNNs), it remains challenging to train GNNs on large-scale graphs due to neighbor explosions. As a remedy, distributed computing becomes a promising solution by leveraging abundant computing resources (e.g., GPU). However, the node dependency of graph data increases the difficulty of achieving high concurrency in distributed GNN training, which suffers from the massive communication overhead. To address it, Historical value approximation is deemed a promising class of distributed training techniques. It utilizes an offline memory to cache historical information (e.g., node embedding) as an affordable approximation of the exact value and achieves high concurrency. However, such benefits come at the cost of involving dated training information, leading to staleness, imprecision, and convergence issues. To overcome these challenges, this paper proposes SAT (Staleness-Alleviated Training), a novel and scalable distributed GNN training framework that reduces the embedding staleness adaptively. The key idea of SAT is to model the GNN’s embedding evolution as a temporal graph and build a model upon it to predict future embedding, which effectively alleviates the staleness of the cached historical embedding. We propose an online algorithm to train the embedding predictor and the distributed GNN alternatively and further provide a convergence analysis. Empirically, we demonstrate that SAT can effectively reduce embedding staleness and thus achieve better performance and convergence speed on multiple large-scale graph datasets. Code available at https://github.com/Ziyang-Yu/SAT.",
+      "text_sha256": "406071f31dfe8e0a61224235bfbca6188dee8eda65e2005e826455bf907abd78"
+    }
+  ],
+  "labels_excluded": true
+}

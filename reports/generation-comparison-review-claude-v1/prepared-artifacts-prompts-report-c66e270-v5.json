@@ -1,0 +1,264 @@
+{
+  "check": "prompts",
+  "ok": true,
+  "failures": [],
+  "warnings": [],
+  "argv": [
+    "parity_check.py",
+    "prompts",
+    "results/generation-comparison-v5-plan/sourcepack.json",
+    "--task-only",
+    "results/generation-comparison-v5-plan/prompts/task-only.txt",
+    "--raw",
+    "results/generation-comparison-v5-plan/prompts/raw.txt",
+    "--atoms",
+    "results/generation-comparison-v5-plan/prompts/atoms.txt",
+    "--distill",
+    "results/generation-comparison-v5-plan/prompts/distill.txt",
+    "--require-all",
+    "--also-forbid",
+    "reports/generation-comparison-review-claude-v1/forbidden_patterns_stage0_v2.txt",
+    "--derived-from",
+    "reports/generation-comparison-v2/stage0-findings.md",
+    "--derived-from",
+    "reports/generation-comparison-v2/comparator-amendment.md",
+    "--derived-from",
+    "reports/generation-comparison-v2/control-selection.json",
+    "--derived-from",
+    "operator-studies/gnn-closedloop-clamp/README.md",
+    "--derived-from",
+    "operator-studies/gnn-closedloop-confirm/README.md",
+    "--derived-from",
+    "operator-studies/gnn-closedloop-gap/README.md",
+    "--derived-from",
+    "operator-studies/gnn-generation-stage0/README.md"
+  ],
+  "checker": {
+    "path": "/Users/altaiavdil/Proga/research/experiments/alien-science/upstream/reports/generation-comparison-review-claude-v1/parity_check.py",
+    "sha256": "969201b5e2866ccc85917de91a4b3c0115300376e282fb882964e992e2665b74",
+    "bytes": 96514
+  },
+  "inputs": [
+    {
+      "path": "/Users/altaiavdil/Proga/research/experiments/alien-science/upstream/reports/generation-comparison-review-claude-v1/forbidden_patterns_stage0_v2.txt",
+      "sha256": "b9a26079bbebae533ffe635eef6e6063d7a31e4067611ce1b159591e2bec7379",
+      "bytes": 2124,
+      "role": "also_forbid_file"
+    },
+    {
+      "path": "/Users/altaiavdil/Proga/research/experiments/alien-science/upstream/reports/generation-comparison-v2/stage0-findings.md",
+      "sha256": "39c263849dd0294d8e80fac1aaf0a373d0533474246d3b577aa07e4dc9084d10",
+      "bytes": 2388,
+      "role": "derived_from_file"
+    },
+    {
+      "path": "/Users/altaiavdil/Proga/research/experiments/alien-science/upstream/reports/generation-comparison-v2/comparator-amendment.md",
+      "sha256": "4f00334c71857cb474878536a742a4b96993ca257a9d7b3bfd40fac3c8363f22",
+      "bytes": 2734,
+      "role": "derived_from_file"
+    },
+    {
+      "path": "/Users/altaiavdil/Proga/research/experiments/alien-science/upstream/reports/generation-comparison-v2/control-selection.json",
+      "sha256": "39752e57fda74c9b2c917a738e74cf34d9af4a34bef73941e1a811a2a45734e0",
+      "bytes": 1774,
+      "role": "derived_from_file"
+    },
+    {
+      "path": "/Users/altaiavdil/Proga/research/experiments/alien-science/upstream/operator-studies/gnn-closedloop-clamp/README.md",
+      "sha256": "7ff854dabf3ba23e219001724e0bfa3c18c444f0b0ad7620c263347a81a5a58f",
+      "bytes": 4422,
+      "role": "derived_from_file"
+    },
+    {
+      "path": "/Users/altaiavdil/Proga/research/experiments/alien-science/upstream/operator-studies/gnn-closedloop-confirm/README.md",
+      "sha256": "fe5d94919072aa56c0623b257444c9a308cbf135aa6ac1883f9273913c50b887",
+      "bytes": 5593,
+      "role": "derived_from_file"
+    },
+    {
+      "path": "/Users/altaiavdil/Proga/research/experiments/alien-science/upstream/operator-studies/gnn-closedloop-gap/README.md",
+      "sha256": "d9f6b9186b911c23b44afeeb2dd835e76002703fd70b89948f85f35445dbcb8c",
+      "bytes": 8241,
+      "role": "derived_from_file"
+    },
+    {
+      "path": "/Users/altaiavdil/Proga/research/experiments/alien-science/upstream/operator-studies/gnn-generation-stage0/README.md",
+      "sha256": "38ea8796a1d1d2840097e5d3f912537805d58ff15747f678ca81364f957e9416",
+      "bytes": 2040,
+      "role": "derived_from_file"
+    },
+    {
+      "path": "/Users/altaiavdil/Proga/research/experiments/alien-science/upstream/results/generation-comparison-v5-plan/sourcepack.json",
+      "sha256": "8aae2d62fd3b56984aace30afdffbee05b45ee30497b39be5175913ec3013a75",
+      "bytes": 28214,
+      "role": "pack"
+    },
+    {
+      "path": "/Users/altaiavdil/Proga/research/experiments/alien-science/upstream/reports/generation-comparison-review-claude-v1/forbidden_patterns.txt",
+      "sha256": "25eb44cf0e1ad2ea96f3d6b612f62876d0fe2dad2380cefa5e7299250a3661d6",
+      "bytes": 803,
+      "role": "forbid_file"
+    },
+    {
+      "path": "/Users/altaiavdil/Proga/research/experiments/alien-science/upstream/results/generation-comparison-v5-plan/prompts/task-only.txt",
+      "sha256": "1bbf26ae8f3cec85d1cbc623c783f3937694a9dab1165d3515dbc56e6327e510",
+      "bytes": 3280,
+      "role": "prompt:task-only"
+    },
+    {
+      "path": "/Users/altaiavdil/Proga/research/experiments/alien-science/upstream/results/generation-comparison-v5-plan/prompts/raw.txt",
+      "sha256": "0194a1fed851f28eb9af9b89e298a376af64b475d4f9a1862608a37ba9ed7e7c",
+      "bytes": 27389,
+      "role": "prompt:raw"
+    },
+    {
+      "path": "/Users/altaiavdil/Proga/research/experiments/alien-science/upstream/results/generation-comparison-v5-plan/prompts/atoms.txt",
+      "sha256": "9650267d06ff8244aad3cc24c24879971d69610ce95fcb868a63f73ab2d4f339",
+      "bytes": 12309,
+      "role": "prompt:atoms"
+    },
+    {
+      "path": "/Users/altaiavdil/Proga/research/experiments/alien-science/upstream/results/generation-comparison-v5-plan/prompts/distill.txt",
+      "sha256": "fece4c13e57605bd4445c202883d1628933fc1399281869cde9c2ed9abb9dd8c",
+      "bytes": 12530,
+      "role": "prompt:distill"
+    }
+  ],
+  "markers": {
+    "start": "<<<TASK>>>",
+    "end": "<<<END TASK>>>"
+  },
+  "forbid_file": "/Users/altaiavdil/Proga/research/experiments/alien-science/upstream/reports/generation-comparison-review-claude-v1/forbidden_patterns.txt",
+  "also_forbid_files": [
+    "/Users/altaiavdil/Proga/research/experiments/alien-science/upstream/reports/generation-comparison-review-claude-v1/forbidden_patterns_stage0_v2.txt"
+  ],
+  "forbidden_pattern_count": 40,
+  "derived_from_files": [
+    "/Users/altaiavdil/Proga/research/experiments/alien-science/upstream/reports/generation-comparison-v2/stage0-findings.md",
+    "/Users/altaiavdil/Proga/research/experiments/alien-science/upstream/reports/generation-comparison-v2/comparator-amendment.md",
+    "/Users/altaiavdil/Proga/research/experiments/alien-science/upstream/reports/generation-comparison-v2/control-selection.json",
+    "/Users/altaiavdil/Proga/research/experiments/alien-science/upstream/operator-studies/gnn-closedloop-clamp/README.md",
+    "/Users/altaiavdil/Proga/research/experiments/alien-science/upstream/operator-studies/gnn-closedloop-confirm/README.md",
+    "/Users/altaiavdil/Proga/research/experiments/alien-science/upstream/operator-studies/gnn-closedloop-gap/README.md",
+    "/Users/altaiavdil/Proga/research/experiments/alien-science/upstream/operator-studies/gnn-generation-stage0/README.md"
+  ],
+  "derived_fragment_count": 377,
+  "id_regexes": [
+    "\\bW\\d{6,}\\b",
+    "\\barxiv:\\d{4}\\.\\d{4,5}(?:v\\d+)?\\b",
+    "\\blocal:[A-Za-z0-9_-]+"
+  ],
+  "pack_source_ids": [
+    "sni-method",
+    "W4396628137",
+    "W4407013152",
+    "W4409983225",
+    "W7160826828"
+  ],
+  "conditions_checked": [
+    "task-only",
+    "raw",
+    "atoms",
+    "distill"
+  ],
+  "conditions_missing": [],
+  "task_block_identical": true,
+  "task_block_sha256s": [
+    "abf7fc8ca0c4e215d95c0cf69d4bef6aa7e6e3af3a3f7060a45ce27297d23380"
+  ],
+  "chars_per_condition": {
+    "task-only": 3280,
+    "raw": 27358,
+    "atoms": 12274,
+    "distill": 12520
+  },
+  "conditions": {
+    "task-only": {
+      "path": "results/generation-comparison-v5-plan/prompts/task-only.txt",
+      "chars": 3280,
+      "sha256": "1bbf26ae8f3cec85d1cbc623c783f3937694a9dab1165d3515dbc56e6327e510",
+      "task_block_found": true,
+      "task_block_chars": 3165,
+      "task_block_sha256": "abf7fc8ca0c4e215d95c0cf69d4bef6aa7e6e3af3a3f7060a45ce27297d23380",
+      "chars_outside_task_block": 115,
+      "pack_source_ids_present": [],
+      "pack_source_ids_absent": [
+        "sni-method",
+        "W4396628137",
+        "W4407013152",
+        "W4409983225",
+        "W7160826828"
+      ],
+      "other_id_like_tokens": [],
+      "pack_source_titles_present": [],
+      "pack_source_urls_present": [],
+      "derived_fragments_found": [],
+      "forbidden_hits": []
+    },
+    "raw": {
+      "path": "results/generation-comparison-v5-plan/prompts/raw.txt",
+      "chars": 27358,
+      "sha256": "0194a1fed851f28eb9af9b89e298a376af64b475d4f9a1862608a37ba9ed7e7c",
+      "task_block_found": true,
+      "task_block_chars": 3165,
+      "task_block_sha256": "abf7fc8ca0c4e215d95c0cf69d4bef6aa7e6e3af3a3f7060a45ce27297d23380",
+      "chars_outside_task_block": 24193,
+      "pack_source_ids_present": [
+        "sni-method",
+        "W4396628137",
+        "W4407013152",
+        "W4409983225",
+        "W7160826828"
+      ],
+      "pack_source_ids_absent": [],
+      "other_id_like_tokens": [],
+      "pack_chunks_verbatim": 8,
+      "pack_chunks_not_verbatim": [
+        "sni-method:chunk:0001"
+      ],
+      "pack_chunk_chars_verbatim": 19038,
+      "derived_fragments_found": [],
+      "forbidden_hits": []
+    },
+    "atoms": {
+      "path": "results/generation-comparison-v5-plan/prompts/atoms.txt",
+      "chars": 12274,
+      "sha256": "9650267d06ff8244aad3cc24c24879971d69610ce95fcb868a63f73ab2d4f339",
+      "task_block_found": true,
+      "task_block_chars": 3165,
+      "task_block_sha256": "abf7fc8ca0c4e215d95c0cf69d4bef6aa7e6e3af3a3f7060a45ce27297d23380",
+      "chars_outside_task_block": 9109,
+      "pack_source_ids_present": [
+        "sni-method",
+        "W4396628137",
+        "W4407013152",
+        "W4409983225",
+        "W7160826828"
+      ],
+      "pack_source_ids_absent": [],
+      "other_id_like_tokens": [],
+      "derived_fragments_found": [],
+      "forbidden_hits": []
+    },
+    "distill": {
+      "path": "results/generation-comparison-v5-plan/prompts/distill.txt",
+      "chars": 12520,
+      "sha256": "fece4c13e57605bd4445c202883d1628933fc1399281869cde9c2ed9abb9dd8c",
+      "task_block_found": true,
+      "task_block_chars": 3165,
+      "task_block_sha256": "abf7fc8ca0c4e215d95c0cf69d4bef6aa7e6e3af3a3f7060a45ce27297d23380",
+      "chars_outside_task_block": 9355,
+      "pack_source_ids_present": [
+        "sni-method",
+        "W4396628137",
+        "W4407013152",
+        "W4409983225",
+        "W7160826828"
+      ],
+      "pack_source_ids_absent": [],
+      "other_id_like_tokens": [],
+      "derived_fragments_found": [],
+      "forbidden_hits": []
+    }
+  }
+}

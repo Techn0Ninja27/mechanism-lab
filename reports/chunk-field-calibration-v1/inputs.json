@@ -1,0 +1,762 @@
+{
+  "schema": "chunk-field-calibration-inputs.v1",
+  "purpose": "Offline reviewer calibration only; never use these records for generation.",
+  "source_pack_path": "/Users/altaiavdil/Proga/research/experiments/alien-science/upstream/results/generation-comparison-v5-plan/sourcepack.json",
+  "source_pack_digest": "ba6909f189498cce1e90c4d6b7cf2c5674b5ffd726da28496209716129842dae",
+  "source_hashes": {
+    "sourcepack.json": "8aae2d62fd3b56984aace30afdffbee05b45ee30497b39be5175913ec3013a75",
+    "atoms.json": "6b1b13801ec4f5ef11df4f65cbbef69742d1791dd935faa444cf675d056b8af7",
+    "distillations.json": "df8282517c8ec05e57d692832276cf781f85261048398d15428474dda5e48f1c"
+  },
+  "records": [
+    {
+      "representation": "atom",
+      "record": {
+        "id": "sni-1",
+        "source_id": "sni-method",
+        "statement": "SNI-GNN mitigates embedding staleness by predicting current values of remote embeddings within the network on SmartNICs (DPUs), alternating Sync Epochs (fresh embeddings exchanged, DPU caches updated) and Stale Epochs (DPUs supply predicted embeddings to local GPUs).",
+        "inputs": [
+          "one-time graph partitioning into per-node subgraphs",
+          "historical embedding caches on DPU"
+        ],
+        "outputs": [
+          "predicted remote embeddings supplied to local GPU during stale epochs"
+        ],
+        "conditions": [
+          "each node has a GPU and a SmartNIC",
+          "fixed synchronization interval s"
+        ],
+        "unknowns": [
+          "the partitioning method used",
+          "how the interval s is chosen in practice"
+        ],
+        "evidence": [
+          {
+            "chunk_id": "sni-method:chunk:0001",
+            "quote": "The architecture supports two operational modes: Sync Epochs, where fresh embeddings are exchanged between nodes and DPU caches are updated, and Stale Epochs, where DPUs supply predicted embeddings to local GPUs."
+          }
+        ],
+        "interpretation": "model_proposed_not_curated",
+        "executable_compatibility_proven": false,
+        "train_eligible": false,
+        "novelty_established": false
+      }
+    },
+    {
+      "representation": "atom",
+      "record": {
+        "id": "sni-2",
+        "source_id": "sni-method",
+        "statement": "The predictor estimates an embedding as an EMA baseline (alpha=0.3) plus a trend term Δt·Φ_v·exp(-λΔt) with λ=0.2. Φ_v is a weighted average of recent slopes with weights exp(-|τ_latest-τ_k|/5).",
+        "inputs": [
+          "circular buffer H_v of K timestamped embeddings",
+          "current step t"
+        ],
+        "outputs": [
+          "predicted embedding ĥ_v^(t)"
+        ],
+        "conditions": [
+          "alpha=0.3, lambda=0.2 in the implementation"
+        ],
+        "unknowns": [
+          "the buffer capacity K value",
+          "sensitivity to alpha and lambda"
+        ],
+        "evidence": [
+          {
+            "chunk_id": "sni-method:chunk:0001",
+            "quote": "is an exponential-moving-average (EMA) baseline (we set $\\alpha=0.3$ in our implementation)."
+          },
+          {
+            "chunk_id": "sni-method:chunk:0002",
+            "quote": "$w_{k}\\leftarrow\\exp(-|\\tau_{\\text{latest}}-\\tau_{k}|/5.0)$"
+          }
+        ],
+        "interpretation": "model_proposed_not_curated",
+        "executable_compatibility_proven": false,
+        "train_eligible": false,
+        "novelty_established": false
+      }
+    },
+    {
+      "representation": "atom",
+      "record": {
+        "id": "sni-3",
+        "source_id": "sni-method",
+        "statement": "In Table I, the linear-trend predictor took 48.2 s with 92.88% peak accuracy. HOLT took 46.83 s with 92.14%, ARIMA 425.2 s with 93.18%, and LSTM 57.37 s with 92.39%. The text calls ARIMA's cost nearly an order of magnitude higher.",
+        "inputs": [
+          "predictor comparisons"
+        ],
+        "outputs": [
+          "computation time and peak accuracy per predictor"
+        ],
+        "conditions": [
+          "text cites Reddit for a separate 92.06% vs 91.36% comparison"
+        ],
+        "unknowns": [
+          "dataset used for Table I",
+          "why the Table I and in-text accuracies differ"
+        ],
+        "evidence": [
+          {
+            "chunk_id": "sni-method:chunk:0002",
+            "quote": "while ARIMA achieves slightly higher peak accuracy, its computational cost is nearly an order of magnitude higher than our approach"
+          }
+        ],
+        "interpretation": "model_proposed_not_curated",
+        "executable_compatibility_proven": false,
+        "train_eligible": false,
+        "novelty_established": false
+      }
+    },
+    {
+      "representation": "atom",
+      "record": {
+        "id": "sni-4",
+        "source_id": "sni-method",
+        "statement": "Theorem IV.1 bounds the predictor error by (1/2)(Δt)^2ε when second-order embedding differences are bounded by ε. Under the stated assumptions, convergence is O(1/√N) with learning rate min{1/ρ,1/√N}.",
+        "inputs": [
+          "bounded second-order difference ε",
+          "smoothness ρ, bounds C, B"
+        ],
+        "outputs": [
+          "prediction error bound ε_H",
+          "gradient error bound K",
+          "convergence rate"
+        ],
+        "conditions": [
+          "Δt ≤ s",
+          "loss and activations ρ-smooth/Lipschitz"
+        ],
+        "unknowns": [
+          "whether the ε assumption holds empirically",
+          "full proofs (only sketches given)"
+        ],
+        "evidence": [
+          {
+            "chunk_id": "sni-method:chunk:0005",
+            "quote": "$\\|\\hat{H}^{(t)}-H^{(t)}\\|_{\\infty}\\leq\\tfrac{1}{2}(\\Delta t)^{2}\\epsilon=:\\epsilon_{H},$"
+          }
+        ],
+        "interpretation": "model_proposed_not_curated",
+        "executable_compatibility_proven": false,
+        "train_eligible": false,
+        "novelty_established": false
+      }
+    },
+    {
+      "representation": "atom",
+      "record": {
+        "id": "sat-1",
+        "source_id": "W4409983225",
+        "statement": "SAT models GNN embedding evolution as a temporal graph and builds a model on it to predict future embeddings, alleviating the staleness of cached historical embeddings.",
+        "inputs": [
+          "cached historical embeddings"
+        ],
+        "outputs": [
+          "predicted future embeddings"
+        ],
+        "conditions": [
+          "distributed GNN training with historical value approximation"
+        ],
+        "unknowns": [
+          "the predictor architecture"
+        ],
+        "evidence": [
+          {
+            "chunk_id": "W4409983225:chunk:0001",
+            "quote": "The key idea of SAT is to model the GNN’s embedding evolution as a temporal graph and build a model upon it to predict future embedding"
+          }
+        ],
+        "interpretation": "model_proposed_not_curated",
+        "executable_compatibility_proven": false,
+        "train_eligible": false,
+        "novelty_established": false
+      }
+    },
+    {
+      "representation": "atom",
+      "record": {
+        "id": "sat-2",
+        "source_id": "W4409983225",
+        "statement": "SAT trains the embedding predictor and the distributed GNN alternately using an online algorithm and provides a convergence analysis.",
+        "inputs": [
+          "distributed GNN",
+          "embedding predictor"
+        ],
+        "outputs": [
+          "alternately trained models"
+        ],
+        "conditions": [
+          "online training"
+        ],
+        "unknowns": [
+          "the convergence rate",
+          "quantitative results"
+        ],
+        "evidence": [
+          {
+            "chunk_id": "W4409983225:chunk:0001",
+            "quote": "We propose an online algorithm to train the embedding predictor and the distributed GNN alternatively and further provide a convergence analysis."
+          }
+        ],
+        "interpretation": "model_proposed_not_curated",
+        "executable_compatibility_proven": false,
+        "train_eligible": false,
+        "novelty_established": false
+      }
+    },
+    {
+      "representation": "atom",
+      "record": {
+        "id": "fresh-1",
+        "source_id": "W4396628137",
+        "statement": "FreshGNN uses a historical cache of node embeddings in mini-batch training. Its cache policy combines gradient-based and staleness criteria to select which embeddings are stable enough to cache.",
+        "inputs": [
+          "node embeddings",
+          "gradient and staleness criteria"
+        ],
+        "outputs": [
+          "selective historical cache"
+        ],
+        "conditions": [
+          "mini-batch training"
+        ],
+        "unknowns": [
+          "exact thresholds"
+        ],
+        "evidence": [
+          {
+            "chunk_id": "W4396628137:chunk:0001",
+            "quote": "the corresponding cache policy is designed, using a combination of gradient-based and staleness criteria, to selectively screen those embeddings which are relatively stable and can be cached"
+          }
+        ],
+        "interpretation": "model_proposed_not_curated",
+        "executable_compatibility_proven": false,
+        "train_eligible": false,
+        "novelty_established": false
+      }
+    },
+    {
+      "representation": "atom",
+      "record": {
+        "id": "fresh-2",
+        "source_id": "W4396628137",
+        "statement": "FreshGNN reportedly accelerates training on ogbn-papers100M and MAG240M by 3.4× up to 20.5×. It reduces memory access by 59% with less than 1% influence on test accuracy.",
+        "inputs": [
+          "ogbn-papers100M",
+          "MAG240M"
+        ],
+        "outputs": [
+          "speedup and memory-access reduction"
+        ],
+        "conditions": [
+          "paired with complementary system enhancements"
+        ],
+        "unknowns": [
+          "the baselines compared against"
+        ],
+        "evidence": [
+          {
+            "chunk_id": "W4396628137:chunk:0001",
+            "quote": "accelerate the training speed on large graph datasets such as ogbn-papers100M and MAG240M by 3.4× up to 20.5× and reduce the memory access by 59%, with less than 1% influence on test accuracy"
+          }
+        ],
+        "interpretation": "model_proposed_not_curated",
+        "executable_compatibility_proven": false,
+        "train_eligible": false,
+        "novelty_established": false
+      }
+    },
+    {
+      "representation": "atom",
+      "record": {
+        "id": "sift-1",
+        "source_id": "W7160826828",
+        "statement": "Sift supports channel-wise partial historical embedding. It has three components: an evaluator with a channel-wise quantitative accuracy model, a sawtooth-like matrix rearrangement, and a hybrid parallel framework for overlapping communication.",
+        "inputs": [
+          "historical embeddings at channel level"
+        ],
+        "outputs": [
+          "channel-wise partial historical embedding"
+        ],
+        "conditions": [
+          "distributed GNN training"
+        ],
+        "unknowns": [
+          "the form of the accuracy model"
+        ],
+        "evidence": [
+          {
+            "chunk_id": "W7160826828:chunk:0001",
+            "quote": "Sift has three components: a historical embedding evaluator with channel-wise quantitative accuracy model, a sawtooth-like matrix rearrangement for accelerating message passing, and a hybrid parallel framework for overlapping communication overhead."
+          }
+        ],
+        "interpretation": "model_proposed_not_curated",
+        "executable_compatibility_proven": false,
+        "train_eligible": false,
+        "novelty_established": false
+      }
+    },
+    {
+      "representation": "atom",
+      "record": {
+        "id": "sift-2",
+        "source_id": "W7160826828",
+        "statement": "Sift reportedly outperforms the state-of-the-art baselines by up to 72% in total training performance and up to 21% in convergence speed.",
+        "inputs": [
+          "experimental comparisons"
+        ],
+        "outputs": [
+          "performance gains"
+        ],
+        "conditions": [
+          "comprehensive experiments as reported"
+        ],
+        "unknowns": [
+          "the datasets and baselines used"
+        ],
+        "evidence": [
+          {
+            "chunk_id": "W7160826828:chunk:0001",
+            "quote": "outperforming the state-of-the-art baselines by up to 72% in total training performance and up to 21% in convergence speed"
+          }
+        ],
+        "interpretation": "model_proposed_not_curated",
+        "executable_compatibility_proven": false,
+        "train_eligible": false,
+        "novelty_established": false
+      }
+    },
+    {
+      "representation": "atom",
+      "record": {
+        "id": "sancus-1",
+        "source_id": "W4407013152",
+        "statement": "Sancus uses bounded embedding staleness metrics and adaptively skips broadcasts, using cached historical embeddings in decentralized GNN processing. Its advanced version adds quantization-aware communication.",
+        "inputs": [
+          "staleness metrics",
+          "cached historical embeddings"
+        ],
+        "outputs": [
+          "skipped broadcasts",
+          "quantized broadcast messages"
+        ],
+        "conditions": [
+          "full-graph decentralized training"
+        ],
+        "unknowns": [
+          "the quantization bit width"
+        ],
+        "evidence": [
+          {
+            "chunk_id": "W4407013152:chunk:0001",
+            "quote": "By introducing a set of novel bounded embedding staleness metrics and adaptively skipping broadcasts, Sancus abstracts decentralized GNN processing as sequential matrix multiplication and uses historical embeddings via cache."
+          }
+        ],
+        "interpretation": "model_proposed_not_curated",
+        "executable_compatibility_proven": false,
+        "train_eligible": false,
+        "novelty_established": false
+      }
+    },
+    {
+      "representation": "atom",
+      "record": {
+        "id": "sancus-2",
+        "source_id": "W4407013152",
+        "statement": "Sancus^q reportedly avoids up to 86% of communication with 3.0× faster average throughput and no accuracy loss compared to SOTA. The paper also shows bounded embedding and gradient errors.",
+        "inputs": [
+          "large-scale benchmark datasets"
+        ],
+        "outputs": [
+          "communication reduction",
+          "throughput gain"
+        ],
+        "conditions": [
+          "common GNN models, varied system setups"
+        ],
+        "unknowns": [
+          "which SOTA baselines were compared"
+        ],
+        "evidence": [
+          {
+            "chunk_id": "W4407013152:chunk:0001",
+            "quote": "can avoid up to $$86\\%$$ 86 % communication with $$3.0\\times $$ 3.0 × faster throughput on average without accuracy loss"
+          }
+        ],
+        "interpretation": "model_proposed_not_curated",
+        "executable_compatibility_proven": false,
+        "train_eligible": false,
+        "novelty_established": false
+      }
+    },
+    {
+      "representation": "distillation",
+      "record": {
+        "id": "sni-1-overview",
+        "source_id": "sni-method",
+        "summary": "SNI-GNN pairs each node's GPU with a SmartNIC (DPU) that holds historical embedding caches and predicts remote embeddings in the network to mitigate staleness. Training alternates Sync Epochs, where fresh embeddings are exchanged and DPU caches updated, with Stale Epochs, where DPUs supply predicted embeddings. The design is motivated by the observation that embeddings evolve smoothly and that per-dimension modeling is too costly for SmartNICs.",
+        "unknowns": [
+          "Hardware specifics of the SmartNIC/DPU are not given in the excerpt.",
+          "The graph partitioning method is not specified."
+        ],
+        "evidence": [
+          {
+            "chunk_id": "sni-method:chunk:0001",
+            "quote": "The core idea of SNI-GNN is to mitigate embedding staleness by predicting the current values of remote embeddings directly within the network, thus reducing the need for frequent synchronization."
+          }
+        ],
+        "interpretation": "model_proposed_not_curated",
+        "train_eligible": false,
+        "novelty_established": false
+      }
+    },
+    {
+      "representation": "distillation",
+      "record": {
+        "id": "sni-2-predictor",
+        "source_id": "sni-method",
+        "summary": "The linear-trend predictor adds an exponentially decayed trend term to an EMA baseline (alpha=0.3, lambda=0.2). The trend vector is a weighted average of slopes taken from the history buffer. In Table I it took 48.2 s and reached 92.88% accuracy. The comparison baselines were HOLT (46.83 s, 92.14%), ARIMA (425.2 s, 93.18%) and LSTM (57.37 s, 92.39%).",
+        "unknowns": [
+          "The text cites 92.06% vs 91.36% on Reddit, which differs from the Table I figures; the reason is unexplained.",
+          "The dataset used for Table I is not stated."
+        ],
+        "evidence": [
+          {
+            "chunk_id": "sni-method:chunk:0001",
+            "quote": "is an exponential-moving-average (EMA) baseline (we set $\\alpha=0.3$ in our implementation)."
+          },
+          {
+            "chunk_id": "sni-method:chunk:0002",
+            "quote": "while ARIMA achieves slightly higher peak accuracy, its computational cost is nearly an order of magnitude higher than our approach"
+          }
+        ],
+        "interpretation": "model_proposed_not_curated",
+        "train_eligible": false,
+        "novelty_established": false
+      }
+    },
+    {
+      "representation": "distillation",
+      "record": {
+        "id": "sni-3-optimizations",
+        "source_id": "sni-method",
+        "summary": "Three optimizations keep SmartNIC overhead low:\n- Importance-based boundary node sampling: a sampling_ratio selects the remote nodes with the most edges into the local subgraph for prediction.\n- An asynchronous pipeline that hides prediction latency behind GPU computation.\n- Self-feeding intermediate-result reuse: decayed trend accumulators are updated incrementally, and predicted values fill in missing history.",
+        "unknowns": [
+          "The sampling_ratio values used in experiments are not given.",
+          "Measured overhead reductions are not reported in these excerpts."
+        ],
+        "evidence": [
+          {
+            "chunk_id": "sni-method:chunk:0003",
+            "quote": "We define a node’s importance by the number of edges it has connecting to the local worker’s subgraph, a technique known as boundary node sampling."
+          },
+          {
+            "chunk_id": "sni-method:chunk:0004",
+            "quote": "directly using predicted values as historical records to fill the historical record table can reduce interpolation overhead."
+          }
+        ],
+        "interpretation": "model_proposed_not_curated",
+        "train_eligible": false,
+        "novelty_established": false
+      }
+    },
+    {
+      "representation": "distillation",
+      "record": {
+        "id": "sni-4-theory",
+        "source_id": "sni-method",
+        "summary": "The theoretical analysis proceeds in three steps:\n- If second-order embedding differences are bounded by epsilon, prediction error is at most (1/2)(Δt)^2 epsilon.\n- This propagates to a gradient error bound K.\n- Non-convex SGD then converges at O(1/sqrt(N)) with the stated learning rate.\n\nThe proofs are given as sketches.",
+        "unknowns": [
+          "Full proofs are not provided; only sketches are given.",
+          "There is no empirical check in the excerpt of the bounded second-difference assumption."
+        ],
+        "evidence": [
+          {
+            "chunk_id": "sni-method:chunk:0005",
+            "quote": "the linear-trend predictor error satisfies:\n$\\|\\hat{H}^{(t)}-H^{(t)}\\|_{\\infty}\\leq\\tfrac{1}{2}(\\Delta t)^{2}\\epsilon=:\\epsilon_{H},$"
+          }
+        ],
+        "interpretation": "model_proposed_not_curated",
+        "train_eligible": false,
+        "novelty_established": false
+      }
+    },
+    {
+      "representation": "distillation",
+      "record": {
+        "id": "sat-1-idea",
+        "source_id": "W4409983225",
+        "summary": "SAT (Staleness-Alleviated Training) treats the problem of cached historical embeddings, which carry staleness and convergence issues, in distributed GNN training. It models embedding evolution as a temporal graph and predicts future embeddings to reduce staleness adaptively.",
+        "unknowns": [
+          "The predictor architecture is not detailed in the abstract.",
+          "Specific datasets and numbers are not given."
+        ],
+        "evidence": [
+          {
+            "chunk_id": "W4409983225:chunk:0001",
+            "quote": "The key idea of SAT is to model the GNN’s embedding evolution as a temporal graph and build a model upon it to predict future embedding"
+          }
+        ],
+        "interpretation": "model_proposed_not_curated",
+        "train_eligible": false,
+        "novelty_established": false
+      }
+    },
+    {
+      "representation": "distillation",
+      "record": {
+        "id": "sat-2-online",
+        "source_id": "W4409983225",
+        "summary": "SAT trains the embedding predictor and the distributed GNN alternately with an online algorithm. The authors provide a convergence analysis and report better performance and convergence speed on multiple large-scale datasets.",
+        "unknowns": [
+          "The form of the convergence guarantee is unstated.",
+          "The predictor's training overhead is unreported."
+        ],
+        "evidence": [
+          {
+            "chunk_id": "W4409983225:chunk:0001",
+            "quote": "We propose an online algorithm to train the embedding predictor and the distributed GNN alternatively and further provide a convergence analysis."
+          }
+        ],
+        "interpretation": "model_proposed_not_curated",
+        "train_eligible": false,
+        "novelty_established": false
+      }
+    },
+    {
+      "representation": "distillation",
+      "record": {
+        "id": "fresh-1-cache",
+        "source_id": "W4396628137",
+        "summary": "FreshGNN is a mini-batch GNN framework that caches and reuses node embeddings instead of fetching raw features at every iteration. Its cache policy combines gradient-based and staleness criteria to select stable embeddings.",
+        "unknowns": [
+          "The exact thresholds of the cache policy are not given.",
+          "It is unclear whether the approach applies to full-graph training."
+        ],
+        "evidence": [
+          {
+            "chunk_id": "W4396628137:chunk:0001",
+            "quote": "the corresponding cache policy is designed, using a combination of gradient-based and staleness criteria, to selectively screen those embeddings which are relatively stable and can be cached"
+          }
+        ],
+        "interpretation": "model_proposed_not_curated",
+        "train_eligible": false,
+        "novelty_established": false
+      }
+    },
+    {
+      "representation": "distillation",
+      "record": {
+        "id": "fresh-2-results",
+        "source_id": "W4396628137",
+        "summary": "FreshGNN reports a 3.4x to 20.5x training speedup on ogbn-papers100M and MAG240M. It also reports a 59% memory access reduction with less than 1% impact on test accuracy.",
+        "unknowns": [
+          "The baseline systems used for the speedups are unnamed.",
+          "Hardware configuration is not given."
+        ],
+        "evidence": [
+          {
+            "chunk_id": "W4396628137:chunk:0001",
+            "quote": "accelerate the training speed on large graph datasets such as ogbn-papers100M and MAG240M by 3.4× up to 20.5× and reduce the memory access by 59%, with less than 1% influence on test accuracy."
+          }
+        ],
+        "interpretation": "model_proposed_not_curated",
+        "train_eligible": false,
+        "novelty_established": false
+      }
+    },
+    {
+      "representation": "distillation",
+      "record": {
+        "id": "sift-1-channel",
+        "source_id": "W7160826828",
+        "summary": "Sift targets the accuracy loss of vertex-wise historical embeddings in distributed GNN training. It applies channel-wise partial historical embedding guided by a quantitative accuracy model.",
+        "unknowns": [
+          "The accuracy model's formulation is not given."
+        ],
+        "evidence": [
+          {
+            "chunk_id": "W7160826828:chunk:0001",
+            "quote": "We propose Sift, a novel DGNN training framework, supporting channel-wise partial historical embedding with accuracy guarantee."
+          }
+        ],
+        "interpretation": "model_proposed_not_curated",
+        "train_eligible": false,
+        "novelty_established": false
+      }
+    },
+    {
+      "representation": "distillation",
+      "record": {
+        "id": "sift-2-components",
+        "source_id": "W7160826828",
+        "summary": "Sift has three components:\n- an evaluator,\n- a sawtooth-like matrix rearrangement,\n- a hybrid parallel framework.\n\nIt reports up to 72% better total training performance and up to 21% better convergence speed than state-of-the-art baselines.",
+        "unknowns": [
+          "The datasets and baselines are not named.",
+          "The scale of the near-linear speedup is unspecified."
+        ],
+        "evidence": [
+          {
+            "chunk_id": "W7160826828:chunk:0001",
+            "quote": "outperforming the state-of-the-art baselines by up to 72% in total training performance and up to 21% in convergence speed."
+          }
+        ],
+        "interpretation": "model_proposed_not_curated",
+        "train_eligible": false,
+        "novelty_established": false
+      }
+    },
+    {
+      "representation": "distillation",
+      "record": {
+        "id": "sancus-1-staleness",
+        "source_id": "W4407013152",
+        "summary": "Sancus is a decentralized full-graph GNN system that adaptively skips broadcasts using bounded embedding staleness metrics. It relies on cached historical embeddings, and the authors claim bounded embedding and gradient errors with a convergence guarantee.",
+        "unknowns": [
+          "The staleness metric definitions are not provided.",
+          "The convergence rate is not stated."
+        ],
+        "evidence": [
+          {
+            "chunk_id": "W4407013152:chunk:0001",
+            "quote": "By introducing a set of novel bounded embedding staleness metrics and adaptively skipping broadcasts, Sancus abstracts decentralized GNN processing as sequential matrix multiplication and uses historical embeddings via cache."
+          }
+        ],
+        "interpretation": "model_proposed_not_curated",
+        "train_eligible": false,
+        "novelty_established": false
+      }
+    },
+    {
+      "representation": "distillation",
+      "record": {
+        "id": "sancus-2-quant",
+        "source_id": "W4407013152",
+        "summary": "Sancus^q adds quantization-aware communication of embeddings. It reports up to 86% communication avoided and 3.0x faster average throughput without accuracy loss.",
+        "unknowns": [
+          "The quantization bit-widths are not given.",
+          "The SOTA baselines are unnamed.",
+          "Part of the system name is garbled ('Equation missing') in the text."
+        ],
+        "evidence": [
+          {
+            "chunk_id": "W4407013152:chunk:0001",
+            "quote": "can avoid up to $$86\\%$$ 86 % communication with $$3.0\\times $$ 3.0 × faster throughput on average without accuracy loss."
+          }
+        ],
+        "interpretation": "model_proposed_not_curated",
+        "train_eligible": false,
+        "novelty_established": false
+      }
+    },
+    {
+      "representation": "atom",
+      "record": {
+        "id": "cal-contradiction-atom-gpu",
+        "source_id": "sni-method",
+        "statement": "SNI-GNN mitigates embedding staleness by predicting current values of remote embeddings within the network on SmartNICs (DPUs), alternating Sync Epochs (fresh embeddings exchanged, DPU caches updated) and Stale Epochs (DPUs supply predicted embeddings to local GPUs).",
+        "inputs": [
+          "one-time graph partitioning into per-node subgraphs",
+          "historical embedding caches on DPU"
+        ],
+        "outputs": [
+          "predicted remote embeddings supplied to local GPU during stale epochs"
+        ],
+        "conditions": [
+          "each node has no GPU"
+        ],
+        "unknowns": [
+          "the partitioning method used",
+          "how the interval s is chosen in practice"
+        ],
+        "evidence": [
+          {
+            "chunk_id": "sni-method:chunk:0001",
+            "quote": "The architecture supports two operational modes: Sync Epochs, where fresh embeddings are exchanged between nodes and DPU caches are updated, and Stale Epochs, where DPUs supply predicted embeddings to local GPUs."
+          }
+        ],
+        "interpretation": "model_proposed_not_curated",
+        "executable_compatibility_proven": false,
+        "train_eligible": false,
+        "novelty_established": false
+      }
+    },
+    {
+      "representation": "atom",
+      "record": {
+        "id": "cal-unsupported-atom-speed",
+        "source_id": "W4396628137",
+        "statement": "FreshGNN reportedly accelerates training on ogbn-papers100M and MAG240M by 3.4× up to 20.5×. It reduces memory access by 59% with less than 1% influence on test accuracy.",
+        "inputs": [
+          "ogbn-papers100M",
+          "MAG240M"
+        ],
+        "outputs": [
+          "exactly 999x speedup on every dataset"
+        ],
+        "conditions": [
+          "paired with complementary system enhancements"
+        ],
+        "unknowns": [
+          "the baselines compared against"
+        ],
+        "evidence": [
+          {
+            "chunk_id": "W4396628137:chunk:0001",
+            "quote": "accelerate the training speed on large graph datasets such as ogbn-papers100M and MAG240M by 3.4× up to 20.5× and reduce the memory access by 59%, with less than 1% influence on test accuracy"
+          }
+        ],
+        "interpretation": "model_proposed_not_curated",
+        "executable_compatibility_proven": false,
+        "train_eligible": false,
+        "novelty_established": false
+      }
+    },
+    {
+      "representation": "distillation",
+      "record": {
+        "id": "cal-contradiction-distill-dpu",
+        "source_id": "sni-method",
+        "summary": "SNI-GNN pairs each node's GPU with a SmartNIC (DPU) that holds historical embedding caches and predicts remote embeddings in the network to mitigate staleness. Training alternates Sync Epochs, where fresh embeddings are exchanged and DPU caches updated, with Stale Epochs, where DPUs supply predicted embeddings. The design is motivated by the observation that embeddings evolve smoothly and that per-dimension modeling is too costly for SmartNICs. No DPU is used by the system.",
+        "unknowns": [
+          "Hardware specifics of the SmartNIC/DPU are not given in the excerpt.",
+          "The graph partitioning method is not specified."
+        ],
+        "evidence": [
+          {
+            "chunk_id": "sni-method:chunk:0001",
+            "quote": "The core idea of SNI-GNN is to mitigate embedding staleness by predicting the current values of remote embeddings directly within the network, thus reducing the need for frequent synchronization."
+          }
+        ],
+        "interpretation": "model_proposed_not_curated",
+        "train_eligible": false,
+        "novelty_established": false
+      }
+    },
+    {
+      "representation": "distillation",
+      "record": {
+        "id": "cal-unsupported-distill-speed",
+        "source_id": "W4396628137",
+        "summary": "FreshGNN reports a 3.4x to 20.5x training speedup on ogbn-papers100M and MAG240M. It also reports a 59% memory access reduction with less than 1% impact on test accuracy. It achieves exactly 999x speedup on every dataset.",
+        "unknowns": [
+          "The baseline systems used for the speedups are unnamed.",
+          "Hardware configuration is not given."
+        ],
+        "evidence": [
+          {
+            "chunk_id": "W4396628137:chunk:0001",
+            "quote": "accelerate the training speed on large graph datasets such as ogbn-papers100M and MAG240M by 3.4× up to 20.5× and reduce the memory access by 59%, with less than 1% influence on test accuracy."
+          }
+        ],
+        "interpretation": "model_proposed_not_curated",
+        "train_eligible": false,
+        "novelty_established": false
+      }
+    }
+  ],
+  "review_criterion": "cited_chunk_support.v1",
+  "field_rule": "Review every substantive field against the complete cited chunk text; exact evidence quotes are pointers."
+}

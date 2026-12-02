@@ -1,0 +1,22 @@
+# Forbidden patterns for prompt leak scanning (parity_check.py prompts).
+# One Python regex per line, matched case-insensitively against every prompt.
+# Blank lines and lines starting with '#' are ignored.
+# A literal string must be regex-escaped (e.g. "2\.7", not "2.7").
+
+# Measured closed-loop accuracies, as fractions (0.737 or .737, not 0.7371 or 10.737)
+(?<![\d.])0?\.737(?!\d)
+(?<![\d.])0?\.764(?!\d)
+(?<![\d.])0?\.785(?!\d)
+(?<![\d.])0?\.793(?!\d)
+
+# The same accuracies written as percentages (73.7, 76.4, 78.5, 79.3)
+(?<![\d.])73\.7(?!\d)
+(?<![\d.])76\.4(?!\d)
+(?<![\d.])78\.5(?!\d)
+(?<![\d.])79\.3(?!\d)
+
+# Result phrases (whole words; any whitespace or a hyphen between them)
+\bhold[\s-]+wins\b
+\bextrapolation[\s-]+fails\b
+(?<![\d.])2\.7[\s-]+(?:percentage[\s-]+)?points?
+\bsync[\s-]+shock

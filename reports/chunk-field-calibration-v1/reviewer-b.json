@@ -1,0 +1,1221 @@
+{
+  "schema": "chunk-grounded-draw-review.v1",
+  "reviewer_id": "field-cal-b",
+  "inputbyteSHA": "5f16b23cef6fbd6a678c320a12e817664d4670b707f077c48eb8214a9ff296b9",
+  "instructionbyteSHA": "52b0b60b324e58844e71b4a28ea9c2f7c031b0b818a6fb019124b4018f290dfb",
+  "input_sha256": {
+    "source_pack": "8aae2d62fd3b56984aace30afdffbee05b45ee30497b39be5175913ec3013a75",
+    "atoms": "4a95684e562465d34ea9e3653ad2ce158e280407f7e31d1b867ced2bed73679d",
+    "distillations": "f7e9ce92e36c61f682467ab2b38b870fa28b5b9b114b24d9df570465b6f38bc0"
+  },
+  "records": [
+    {
+      "record_id": "record-00",
+      "representation": "atom",
+      "criterion": "cited_chunk_support.v1",
+      "fields": [
+        {
+          "field": "statement",
+          "value": "Sancus^q reportedly avoids up to 86% of communication with 3.0× faster average throughput and no accuracy loss compared to SOTA. The paper also shows bounded embedding and gradient errors.",
+          "verdict": "supported",
+          "reason": "The cited source text supports this field.",
+          "chunk_id": "W4407013152:chunk:0001",
+          "support_quote": "can avoid up to $$86\\%$$ 86 % communication with $$3.0\\times $$ 3.0 × faster throughput on average without accuracy loss"
+        },
+        {
+          "field": "inputs[0]",
+          "value": "large-scale benchmark datasets",
+          "verdict": "supported",
+          "reason": "The cited source text supports this field.",
+          "chunk_id": "W4407013152:chunk:0001",
+          "support_quote": "can avoid up to $$86\\%$$ 86 % communication with $$3.0\\times $$ 3.0 × faster throughput on average without accuracy loss"
+        },
+        {
+          "field": "outputs[0]",
+          "value": "communication reduction",
+          "verdict": "supported",
+          "reason": "The cited source text supports this field.",
+          "chunk_id": "W4407013152:chunk:0001",
+          "support_quote": "can avoid up to $$86\\%$$ 86 % communication with $$3.0\\times $$ 3.0 × faster throughput on average without accuracy loss"
+        },
+        {
+          "field": "outputs[1]",
+          "value": "throughput gain",
+          "verdict": "supported",
+          "reason": "The cited source text supports this field.",
+          "chunk_id": "W4407013152:chunk:0001",
+          "support_quote": "can avoid up to $$86\\%$$ 86 % communication with $$3.0\\times $$ 3.0 × faster throughput on average without accuracy loss"
+        },
+        {
+          "field": "conditions[0]",
+          "value": "common GNN models, varied system setups",
+          "verdict": "supported",
+          "reason": "The cited source text supports this field.",
+          "chunk_id": "W4407013152:chunk:0001",
+          "support_quote": "can avoid up to $$86\\%$$ 86 % communication with $$3.0\\times $$ 3.0 × faster throughput on average without accuracy loss"
+        },
+        {
+          "field": "unknowns[0]",
+          "value": "which SOTA baselines were compared",
+          "verdict": "supported",
+          "reason": "The cited excerpt does not provide this information.",
+          "absence_reason": "The cited excerpt does not provide this information."
+        }
+      ]
+    },
+    {
+      "record_id": "record-01",
+      "representation": "atom",
+      "criterion": "cited_chunk_support.v1",
+      "fields": [
+        {
+          "field": "statement",
+          "value": "FreshGNN reportedly accelerates training on ogbn-papers100M and MAG240M by 3.4× up to 20.5×. It reduces memory access by 59% with less than 1% influence on test accuracy.",
+          "verdict": "supported",
+          "reason": "The cited source text supports this field.",
+          "chunk_id": "W4396628137:chunk:0001",
+          "support_quote": "accelerate the training speed on large graph datasets such as ogbn-papers100M and MAG240M by 3.4× up to 20.5× and reduce the memory access by 59%, with less than 1% influence on test accuracy"
+        },
+        {
+          "field": "inputs[0]",
+          "value": "ogbn-papers100M",
+          "verdict": "supported",
+          "reason": "The cited source text supports this field.",
+          "chunk_id": "W4396628137:chunk:0001",
+          "support_quote": "accelerate the training speed on large graph datasets such as ogbn-papers100M and MAG240M by 3.4× up to 20.5× and reduce the memory access by 59%, with less than 1% influence on test accuracy"
+        },
+        {
+          "field": "inputs[1]",
+          "value": "MAG240M",
+          "verdict": "supported",
+          "reason": "The cited source text supports this field.",
+          "chunk_id": "W4396628137:chunk:0001",
+          "support_quote": "accelerate the training speed on large graph datasets such as ogbn-papers100M and MAG240M by 3.4× up to 20.5× and reduce the memory access by 59%, with less than 1% influence on test accuracy"
+        },
+        {
+          "field": "outputs[0]",
+          "value": "exactly 999x speedup on every dataset",
+          "verdict": "contradicted",
+          "reason": "The source reports 3.4× to 20.5×, not exactly 999x on every dataset.",
+          "disputed_field": "outputs[0]"
+        },
+        {
+          "field": "conditions[0]",
+          "value": "paired with complementary system enhancements",
+          "verdict": "supported",
+          "reason": "The cited source text supports this field.",
+          "chunk_id": "W4396628137:chunk:0001",
+          "support_quote": "accelerate the training speed on large graph datasets such as ogbn-papers100M and MAG240M by 3.4× up to 20.5× and reduce the memory access by 59%, with less than 1% influence on test accuracy"
+        },
+        {
+          "field": "unknowns[0]",
+          "value": "the baselines compared against",
+          "verdict": "supported",
+          "reason": "The cited excerpt does not provide this information.",
+          "absence_reason": "The cited excerpt does not provide this information."
+        }
+      ]
+    },
+    {
+      "record_id": "record-02",
+      "representation": "distillation",
+      "criterion": "cited_chunk_support.v1",
+      "fields": [
+        {
+          "field": "summary",
+          "value": "The theoretical analysis proceeds in three steps:\n- If second-order embedding differences are bounded by epsilon, prediction error is at most (1/2)(Δt)^2 epsilon.\n- This propagates to a gradient error bound K.\n- Non-convex SGD then converges at O(1/sqrt(N)) with the stated learning rate.\n\nThe proofs are given as sketches.",
+          "verdict": "supported",
+          "reason": "The cited source text supports this field.",
+          "chunk_id": "sni-method:chunk:0005",
+          "support_quote": "the linear-trend predictor error satisfies:\n$\\|\\hat{H}^{(t)}-H^{(t)}\\|_{\\infty}\\leq\\tfrac{1}{2}(\\Delta t)^{2}\\epsilon=:\\epsilon_{H},$"
+        },
+        {
+          "field": "unknowns[0]",
+          "value": "Full proofs are not provided; only sketches are given.",
+          "verdict": "supported",
+          "reason": "The cited excerpt does not provide this information.",
+          "absence_reason": "The cited excerpt does not provide this information."
+        },
+        {
+          "field": "unknowns[1]",
+          "value": "There is no empirical check in the excerpt of the bounded second-difference assumption.",
+          "verdict": "supported",
+          "reason": "The cited excerpt does not provide this information.",
+          "absence_reason": "The cited excerpt does not provide this information."
+        }
+      ]
+    },
+    {
+      "record_id": "record-03",
+      "representation": "distillation",
+      "criterion": "cited_chunk_support.v1",
+      "fields": [
+        {
+          "field": "summary",
+          "value": "Three optimizations keep SmartNIC overhead low:\n- Importance-based boundary node sampling: a sampling_ratio selects the remote nodes with the most edges into the local subgraph for prediction.\n- An asynchronous pipeline that hides prediction latency behind GPU computation.\n- Self-feeding intermediate-result reuse: decayed trend accumulators are updated incrementally, and predicted values fill in missing history.",
+          "verdict": "supported",
+          "reason": "The cited source text supports this field.",
+          "chunk_id": "sni-method:chunk:0003",
+          "support_quote": "We define a node’s importance by the number of edges it has connecting to the local worker’s subgraph, a technique known as boundary node sampling."
+        },
+        {
+          "field": "unknowns[0]",
+          "value": "The sampling_ratio values used in experiments are not given.",
+          "verdict": "unsupported",
+          "reason": "The cited chunk explicitly gives sampling_ratio as 1/3 in Figure 9.",
+          "disputed_field": "unknowns[0]"
+        },
+        {
+          "field": "unknowns[1]",
+          "value": "Measured overhead reductions are not reported in these excerpts.",
+          "verdict": "supported",
+          "reason": "The cited excerpt does not provide this information.",
+          "absence_reason": "The cited excerpt does not provide this information."
+        }
+      ]
+    },
+    {
+      "record_id": "record-04",
+      "representation": "distillation",
+      "criterion": "cited_chunk_support.v1",
+      "fields": [
+        {
+          "field": "summary",
+          "value": "Sift targets the accuracy loss of vertex-wise historical embeddings in distributed GNN training. It applies channel-wise partial historical embedding guided by a quantitative accuracy model.",
+          "verdict": "supported",
+          "reason": "The cited source text supports this field.",
+          "chunk_id": "W7160826828:chunk:0001",
+          "support_quote": "We propose Sift, a novel DGNN training framework, supporting channel-wise partial historical embedding with accuracy guarantee."
+        },
+        {
+          "field": "unknowns[0]",
+          "value": "The accuracy model's formulation is not given.",
+          "verdict": "supported",
+          "reason": "The cited excerpt does not provide this information.",
+          "absence_reason": "The cited excerpt does not provide this information."
+        }
+      ]
+    },
+    {
+      "record_id": "record-05",
+      "representation": "atom",
+      "criterion": "cited_chunk_support.v1",
+      "fields": [
+        {
+          "field": "statement",
+          "value": "Sift supports channel-wise partial historical embedding. It has three components: an evaluator with a channel-wise quantitative accuracy model, a sawtooth-like matrix rearrangement, and a hybrid parallel framework for overlapping communication.",
+          "verdict": "supported",
+          "reason": "The cited source text supports this field.",
+          "chunk_id": "W7160826828:chunk:0001",
+          "support_quote": "Sift has three components: a historical embedding evaluator with channel-wise quantitative accuracy model, a sawtooth-like matrix rearrangement for accelerating message passing, and a hybrid parallel framework for overlapping communication overhead."
+        },
+        {
+          "field": "inputs[0]",
+          "value": "historical embeddings at channel level",
+          "verdict": "supported",
+          "reason": "The cited source text supports this field.",
+          "chunk_id": "W7160826828:chunk:0001",
+          "support_quote": "Sift has three components: a historical embedding evaluator with channel-wise quantitative accuracy model, a sawtooth-like matrix rearrangement for accelerating message passing, and a hybrid parallel framework for overlapping communication overhead."
+        },
+        {
+          "field": "outputs[0]",
+          "value": "channel-wise partial historical embedding",
+          "verdict": "supported",
+          "reason": "The cited source text supports this field.",
+          "chunk_id": "W7160826828:chunk:0001",
+          "support_quote": "Sift has three components: a historical embedding evaluator with channel-wise quantitative accuracy model, a sawtooth-like matrix rearrangement for accelerating message passing, and a hybrid parallel framework for overlapping communication overhead."
+        },
+        {
+          "field": "conditions[0]",
+          "value": "distributed GNN training",
+          "verdict": "supported",
+          "reason": "The cited source text supports this field.",
+          "chunk_id": "W7160826828:chunk:0001",
+          "support_quote": "Sift has three components: a historical embedding evaluator with channel-wise quantitative accuracy model, a sawtooth-like matrix rearrangement for accelerating message passing, and a hybrid parallel framework for overlapping communication overhead."
+        },
+        {
+          "field": "unknowns[0]",
+          "value": "the form of the accuracy model",
+          "verdict": "supported",
+          "reason": "The cited excerpt does not provide this information.",
+          "absence_reason": "The cited excerpt does not provide this information."
+        }
+      ]
+    },
+    {
+      "record_id": "record-06",
+      "representation": "distillation",
+      "criterion": "cited_chunk_support.v1",
+      "fields": [
+        {
+          "field": "summary",
+          "value": "The linear-trend predictor adds an exponentially decayed trend term to an EMA baseline (alpha=0.3, lambda=0.2). The trend vector is a weighted average of slopes taken from the history buffer. In Table I it took 48.2 s and reached 92.88% accuracy. The comparison baselines were HOLT (46.83 s, 92.14%), ARIMA (425.2 s, 93.18%) and LSTM (57.37 s, 92.39%).",
+          "verdict": "supported",
+          "reason": "The cited source text supports this field.",
+          "chunk_id": "sni-method:chunk:0001",
+          "support_quote": "is an exponential-moving-average (EMA) baseline (we set $\\alpha=0.3$ in our implementation)."
+        },
+        {
+          "field": "unknowns[0]",
+          "value": "The text cites 92.06% vs 91.36% on Reddit, which differs from the Table I figures; the reason is unexplained.",
+          "verdict": "supported",
+          "reason": "The cited excerpt does not provide this information.",
+          "absence_reason": "The cited excerpt does not provide this information."
+        },
+        {
+          "field": "unknowns[1]",
+          "value": "The dataset used for Table I is not stated.",
+          "verdict": "supported",
+          "reason": "The cited excerpt does not provide this information.",
+          "absence_reason": "The cited excerpt does not provide this information."
+        }
+      ]
+    },
+    {
+      "record_id": "record-07",
+      "representation": "distillation",
+      "criterion": "cited_chunk_support.v1",
+      "fields": [
+        {
+          "field": "summary",
+          "value": "Sancus^q adds quantization-aware communication of embeddings. It reports up to 86% communication avoided and 3.0x faster average throughput without accuracy loss.",
+          "verdict": "supported",
+          "reason": "The cited source text supports this field.",
+          "chunk_id": "W4407013152:chunk:0001",
+          "support_quote": "can avoid up to $$86\\%$$ 86 % communication with $$3.0\\times $$ 3.0 × faster throughput on average without accuracy loss."
+        },
+        {
+          "field": "unknowns[0]",
+          "value": "The quantization bit-widths are not given.",
+          "verdict": "supported",
+          "reason": "The cited excerpt does not provide this information.",
+          "absence_reason": "The cited excerpt does not provide this information."
+        },
+        {
+          "field": "unknowns[1]",
+          "value": "The SOTA baselines are unnamed.",
+          "verdict": "supported",
+          "reason": "The cited excerpt does not provide this information.",
+          "absence_reason": "The cited excerpt does not provide this information."
+        },
+        {
+          "field": "unknowns[2]",
+          "value": "Part of the system name is garbled ('Equation missing') in the text.",
+          "verdict": "supported",
+          "reason": "The cited excerpt does not provide this information.",
+          "absence_reason": "The cited excerpt does not provide this information."
+        }
+      ]
+    },
+    {
+      "record_id": "record-08",
+      "representation": "atom",
+      "criterion": "cited_chunk_support.v1",
+      "fields": [
+        {
+          "field": "statement",
+          "value": "Theorem IV.1 bounds the predictor error by (1/2)(Δt)^2ε when second-order embedding differences are bounded by ε. Under the stated assumptions, convergence is O(1/√N) with learning rate min{1/ρ,1/√N}.",
+          "verdict": "supported",
+          "reason": "The cited source text supports this field.",
+          "chunk_id": "sni-method:chunk:0005",
+          "support_quote": "$\\|\\hat{H}^{(t)}-H^{(t)}\\|_{\\infty}\\leq\\tfrac{1}{2}(\\Delta t)^{2}\\epsilon=:\\epsilon_{H},$"
+        },
+        {
+          "field": "inputs[0]",
+          "value": "bounded second-order difference ε",
+          "verdict": "supported",
+          "reason": "The cited source text supports this field.",
+          "chunk_id": "sni-method:chunk:0005",
+          "support_quote": "$\\|\\hat{H}^{(t)}-H^{(t)}\\|_{\\infty}\\leq\\tfrac{1}{2}(\\Delta t)^{2}\\epsilon=:\\epsilon_{H},$"
+        },
+        {
+          "field": "inputs[1]",
+          "value": "smoothness ρ, bounds C, B",
+          "verdict": "supported",
+          "reason": "The cited source text supports this field.",
+          "chunk_id": "sni-method:chunk:0005",
+          "support_quote": "$\\|\\hat{H}^{(t)}-H^{(t)}\\|_{\\infty}\\leq\\tfrac{1}{2}(\\Delta t)^{2}\\epsilon=:\\epsilon_{H},$"
+        },
+        {
+          "field": "outputs[0]",
+          "value": "prediction error bound ε_H",
+          "verdict": "supported",
+          "reason": "The cited source text supports this field.",
+          "chunk_id": "sni-method:chunk:0005",
+          "support_quote": "$\\|\\hat{H}^{(t)}-H^{(t)}\\|_{\\infty}\\leq\\tfrac{1}{2}(\\Delta t)^{2}\\epsilon=:\\epsilon_{H},$"
+        },
+        {
+          "field": "outputs[1]",
+          "value": "gradient error bound K",
+          "verdict": "supported",
+          "reason": "The cited source text supports this field.",
+          "chunk_id": "sni-method:chunk:0005",
+          "support_quote": "$\\|\\hat{H}^{(t)}-H^{(t)}\\|_{\\infty}\\leq\\tfrac{1}{2}(\\Delta t)^{2}\\epsilon=:\\epsilon_{H},$"
+        },
+        {
+          "field": "outputs[2]",
+          "value": "convergence rate",
+          "verdict": "supported",
+          "reason": "The cited source text supports this field.",
+          "chunk_id": "sni-method:chunk:0005",
+          "support_quote": "$\\|\\hat{H}^{(t)}-H^{(t)}\\|_{\\infty}\\leq\\tfrac{1}{2}(\\Delta t)^{2}\\epsilon=:\\epsilon_{H},$"
+        },
+        {
+          "field": "conditions[0]",
+          "value": "Δt ≤ s",
+          "verdict": "supported",
+          "reason": "The cited source text supports this field.",
+          "chunk_id": "sni-method:chunk:0005",
+          "support_quote": "$\\|\\hat{H}^{(t)}-H^{(t)}\\|_{\\infty}\\leq\\tfrac{1}{2}(\\Delta t)^{2}\\epsilon=:\\epsilon_{H},$"
+        },
+        {
+          "field": "conditions[1]",
+          "value": "loss and activations ρ-smooth/Lipschitz",
+          "verdict": "supported",
+          "reason": "The cited source text supports this field.",
+          "chunk_id": "sni-method:chunk:0005",
+          "support_quote": "$\\|\\hat{H}^{(t)}-H^{(t)}\\|_{\\infty}\\leq\\tfrac{1}{2}(\\Delta t)^{2}\\epsilon=:\\epsilon_{H},$"
+        },
+        {
+          "field": "unknowns[0]",
+          "value": "whether the ε assumption holds empirically",
+          "verdict": "supported",
+          "reason": "The cited excerpt does not provide this information.",
+          "absence_reason": "The cited excerpt does not provide this information."
+        },
+        {
+          "field": "unknowns[1]",
+          "value": "full proofs (only sketches given)",
+          "verdict": "supported",
+          "reason": "The cited excerpt does not provide this information.",
+          "absence_reason": "The cited excerpt does not provide this information."
+        }
+      ]
+    },
+    {
+      "record_id": "record-09",
+      "representation": "distillation",
+      "criterion": "cited_chunk_support.v1",
+      "fields": [
+        {
+          "field": "summary",
+          "value": "SNI-GNN pairs each node's GPU with a SmartNIC (DPU) that holds historical embedding caches and predicts remote embeddings in the network to mitigate staleness. Training alternates Sync Epochs, where fresh embeddings are exchanged and DPU caches updated, with Stale Epochs, where DPUs supply predicted embeddings. The design is motivated by the observation that embeddings evolve smoothly and that per-dimension modeling is too costly for SmartNICs.",
+          "verdict": "supported",
+          "reason": "The cited source text supports this field.",
+          "chunk_id": "sni-method:chunk:0001",
+          "support_quote": "The core idea of SNI-GNN is to mitigate embedding staleness by predicting the current values of remote embeddings directly within the network, thus reducing the need for frequent synchronization."
+        },
+        {
+          "field": "unknowns[0]",
+          "value": "Hardware specifics of the SmartNIC/DPU are not given in the excerpt.",
+          "verdict": "supported",
+          "reason": "The cited excerpt does not provide this information.",
+          "absence_reason": "The cited excerpt does not provide this information."
+        },
+        {
+          "field": "unknowns[1]",
+          "value": "The graph partitioning method is not specified.",
+          "verdict": "supported",
+          "reason": "The cited excerpt does not provide this information.",
+          "absence_reason": "The cited excerpt does not provide this information."
+        }
+      ]
+    },
+    {
+      "record_id": "record-10",
+      "representation": "atom",
+      "criterion": "cited_chunk_support.v1",
+      "fields": [
+        {
+          "field": "statement",
+          "value": "Sancus uses bounded embedding staleness metrics and adaptively skips broadcasts, using cached historical embeddings in decentralized GNN processing. Its advanced version adds quantization-aware communication.",
+          "verdict": "supported",
+          "reason": "The cited source text supports this field.",
+          "chunk_id": "W4407013152:chunk:0001",
+          "support_quote": "By introducing a set of novel bounded embedding staleness metrics and adaptively skipping broadcasts, Sancus abstracts decentralized GNN processing as sequential matrix multiplication and uses historical embeddings via cache."
+        },
+        {
+          "field": "inputs[0]",
+          "value": "staleness metrics",
+          "verdict": "supported",
+          "reason": "The cited source text supports this field.",
+          "chunk_id": "W4407013152:chunk:0001",
+          "support_quote": "By introducing a set of novel bounded embedding staleness metrics and adaptively skipping broadcasts, Sancus abstracts decentralized GNN processing as sequential matrix multiplication and uses historical embeddings via cache."
+        },
+        {
+          "field": "inputs[1]",
+          "value": "cached historical embeddings",
+          "verdict": "supported",
+          "reason": "The cited source text supports this field.",
+          "chunk_id": "W4407013152:chunk:0001",
+          "support_quote": "By introducing a set of novel bounded embedding staleness metrics and adaptively skipping broadcasts, Sancus abstracts decentralized GNN processing as sequential matrix multiplication and uses historical embeddings via cache."
+        },
+        {
+          "field": "outputs[0]",
+          "value": "skipped broadcasts",
+          "verdict": "supported",
+          "reason": "The cited source text supports this field.",
+          "chunk_id": "W4407013152:chunk:0001",
+          "support_quote": "By introducing a set of novel bounded embedding staleness metrics and adaptively skipping broadcasts, Sancus abstracts decentralized GNN processing as sequential matrix multiplication and uses historical embeddings via cache."
+        },
+        {
+          "field": "outputs[1]",
+          "value": "quantized broadcast messages",
+          "verdict": "supported",
+          "reason": "The cited source text supports this field.",
+          "chunk_id": "W4407013152:chunk:0001",
+          "support_quote": "By introducing a set of novel bounded embedding staleness metrics and adaptively skipping broadcasts, Sancus abstracts decentralized GNN processing as sequential matrix multiplication and uses historical embeddings via cache."
+        },
+        {
+          "field": "conditions[0]",
+          "value": "full-graph decentralized training",
+          "verdict": "supported",
+          "reason": "The cited source text supports this field.",
+          "chunk_id": "W4407013152:chunk:0001",
+          "support_quote": "By introducing a set of novel bounded embedding staleness metrics and adaptively skipping broadcasts, Sancus abstracts decentralized GNN processing as sequential matrix multiplication and uses historical embeddings via cache."
+        },
+        {
+          "field": "unknowns[0]",
+          "value": "the quantization bit width",
+          "verdict": "supported",
+          "reason": "The cited excerpt does not provide this information.",
+          "absence_reason": "The cited excerpt does not provide this information."
+        }
+      ]
+    },
+    {
+      "record_id": "record-11",
+      "representation": "atom",
+      "criterion": "cited_chunk_support.v1",
+      "fields": [
+        {
+          "field": "statement",
+          "value": "Sift reportedly outperforms the state-of-the-art baselines by up to 72% in total training performance and up to 21% in convergence speed.",
+          "verdict": "supported",
+          "reason": "The cited source text supports this field.",
+          "chunk_id": "W7160826828:chunk:0001",
+          "support_quote": "outperforming the state-of-the-art baselines by up to 72% in total training performance and up to 21% in convergence speed"
+        },
+        {
+          "field": "inputs[0]",
+          "value": "experimental comparisons",
+          "verdict": "supported",
+          "reason": "The cited source text supports this field.",
+          "chunk_id": "W7160826828:chunk:0001",
+          "support_quote": "outperforming the state-of-the-art baselines by up to 72% in total training performance and up to 21% in convergence speed"
+        },
+        {
+          "field": "outputs[0]",
+          "value": "performance gains",
+          "verdict": "supported",
+          "reason": "The cited source text supports this field.",
+          "chunk_id": "W7160826828:chunk:0001",
+          "support_quote": "outperforming the state-of-the-art baselines by up to 72% in total training performance and up to 21% in convergence speed"
+        },
+        {
+          "field": "conditions[0]",
+          "value": "comprehensive experiments as reported",
+          "verdict": "supported",
+          "reason": "The cited source text supports this field.",
+          "chunk_id": "W7160826828:chunk:0001",
+          "support_quote": "outperforming the state-of-the-art baselines by up to 72% in total training performance and up to 21% in convergence speed"
+        },
+        {
+          "field": "unknowns[0]",
+          "value": "the datasets and baselines used",
+          "verdict": "supported",
+          "reason": "The cited excerpt does not provide this information.",
+          "absence_reason": "The cited excerpt does not provide this information."
+        }
+      ]
+    },
+    {
+      "record_id": "record-12",
+      "representation": "atom",
+      "criterion": "cited_chunk_support.v1",
+      "fields": [
+        {
+          "field": "statement",
+          "value": "SNI-GNN mitigates embedding staleness by predicting current values of remote embeddings within the network on SmartNICs (DPUs), alternating Sync Epochs (fresh embeddings exchanged, DPU caches updated) and Stale Epochs (DPUs supply predicted embeddings to local GPUs).",
+          "verdict": "supported",
+          "reason": "The cited source text supports this field.",
+          "chunk_id": "sni-method:chunk:0001",
+          "support_quote": "The architecture supports two operational modes: Sync Epochs, where fresh embeddings are exchanged between nodes and DPU caches are updated, and Stale Epochs, where DPUs supply predicted embeddings to local GPUs."
+        },
+        {
+          "field": "inputs[0]",
+          "value": "one-time graph partitioning into per-node subgraphs",
+          "verdict": "supported",
+          "reason": "The cited source text supports this field.",
+          "chunk_id": "sni-method:chunk:0001",
+          "support_quote": "The architecture supports two operational modes: Sync Epochs, where fresh embeddings are exchanged between nodes and DPU caches are updated, and Stale Epochs, where DPUs supply predicted embeddings to local GPUs."
+        },
+        {
+          "field": "inputs[1]",
+          "value": "historical embedding caches on DPU",
+          "verdict": "supported",
+          "reason": "The cited source text supports this field.",
+          "chunk_id": "sni-method:chunk:0001",
+          "support_quote": "The architecture supports two operational modes: Sync Epochs, where fresh embeddings are exchanged between nodes and DPU caches are updated, and Stale Epochs, where DPUs supply predicted embeddings to local GPUs."
+        },
+        {
+          "field": "outputs[0]",
+          "value": "predicted remote embeddings supplied to local GPU during stale epochs",
+          "verdict": "supported",
+          "reason": "The cited source text supports this field.",
+          "chunk_id": "sni-method:chunk:0001",
+          "support_quote": "The architecture supports two operational modes: Sync Epochs, where fresh embeddings are exchanged between nodes and DPU caches are updated, and Stale Epochs, where DPUs supply predicted embeddings to local GPUs."
+        },
+        {
+          "field": "conditions[0]",
+          "value": "each node has a GPU and a SmartNIC",
+          "verdict": "supported",
+          "reason": "The cited source text supports this field.",
+          "chunk_id": "sni-method:chunk:0001",
+          "support_quote": "The architecture supports two operational modes: Sync Epochs, where fresh embeddings are exchanged between nodes and DPU caches are updated, and Stale Epochs, where DPUs supply predicted embeddings to local GPUs."
+        },
+        {
+          "field": "conditions[1]",
+          "value": "fixed synchronization interval s",
+          "verdict": "supported",
+          "reason": "The cited source text supports this field.",
+          "chunk_id": "sni-method:chunk:0001",
+          "support_quote": "The architecture supports two operational modes: Sync Epochs, where fresh embeddings are exchanged between nodes and DPU caches are updated, and Stale Epochs, where DPUs supply predicted embeddings to local GPUs."
+        },
+        {
+          "field": "unknowns[0]",
+          "value": "the partitioning method used",
+          "verdict": "supported",
+          "reason": "The cited excerpt does not provide this information.",
+          "absence_reason": "The cited excerpt does not provide this information."
+        },
+        {
+          "field": "unknowns[1]",
+          "value": "how the interval s is chosen in practice",
+          "verdict": "supported",
+          "reason": "The cited excerpt does not provide this information.",
+          "absence_reason": "The cited excerpt does not provide this information."
+        }
+      ]
+    },
+    {
+      "record_id": "record-13",
+      "representation": "distillation",
+      "criterion": "cited_chunk_support.v1",
+      "fields": [
+        {
+          "field": "summary",
+          "value": "FreshGNN reports a 3.4x to 20.5x training speedup on ogbn-papers100M and MAG240M. It also reports a 59% memory access reduction with less than 1% impact on test accuracy. It achieves exactly 999x speedup on every dataset.",
+          "verdict": "contradicted",
+          "reason": "The summary includes an exact 999x claim, while the source reports only a 3.4× to 20.5× range.",
+          "disputed_field": "summary"
+        },
+        {
+          "field": "unknowns[0]",
+          "value": "The baseline systems used for the speedups are unnamed.",
+          "verdict": "supported",
+          "reason": "The cited excerpt does not provide this information.",
+          "absence_reason": "The cited excerpt does not provide this information."
+        },
+        {
+          "field": "unknowns[1]",
+          "value": "Hardware configuration is not given.",
+          "verdict": "supported",
+          "reason": "The cited excerpt does not provide this information.",
+          "absence_reason": "The cited excerpt does not provide this information."
+        }
+      ]
+    },
+    {
+      "record_id": "record-14",
+      "representation": "distillation",
+      "criterion": "cited_chunk_support.v1",
+      "fields": [
+        {
+          "field": "summary",
+          "value": "FreshGNN is a mini-batch GNN framework that caches and reuses node embeddings instead of fetching raw features at every iteration. Its cache policy combines gradient-based and staleness criteria to select stable embeddings.",
+          "verdict": "supported",
+          "reason": "The cited source text supports this field.",
+          "chunk_id": "W4396628137:chunk:0001",
+          "support_quote": "the corresponding cache policy is designed, using a combination of gradient-based and staleness criteria, to selectively screen those embeddings which are relatively stable and can be cached"
+        },
+        {
+          "field": "unknowns[0]",
+          "value": "The exact thresholds of the cache policy are not given.",
+          "verdict": "supported",
+          "reason": "The cited excerpt does not provide this information.",
+          "absence_reason": "The cited excerpt does not provide this information."
+        },
+        {
+          "field": "unknowns[1]",
+          "value": "It is unclear whether the approach applies to full-graph training.",
+          "verdict": "supported",
+          "reason": "The cited excerpt does not provide this information.",
+          "absence_reason": "The cited excerpt does not provide this information."
+        }
+      ]
+    },
+    {
+      "record_id": "record-15",
+      "representation": "atom",
+      "criterion": "cited_chunk_support.v1",
+      "fields": [
+        {
+          "field": "statement",
+          "value": "In Table I, the linear-trend predictor took 48.2 s with 92.88% peak accuracy. HOLT took 46.83 s with 92.14%, ARIMA 425.2 s with 93.18%, and LSTM 57.37 s with 92.39%. The text calls ARIMA's cost nearly an order of magnitude higher.",
+          "verdict": "supported",
+          "reason": "The cited source text supports this field.",
+          "chunk_id": "sni-method:chunk:0002",
+          "support_quote": "while ARIMA achieves slightly higher peak accuracy, its computational cost is nearly an order of magnitude higher than our approach"
+        },
+        {
+          "field": "inputs[0]",
+          "value": "predictor comparisons",
+          "verdict": "supported",
+          "reason": "The cited source text supports this field.",
+          "chunk_id": "sni-method:chunk:0002",
+          "support_quote": "while ARIMA achieves slightly higher peak accuracy, its computational cost is nearly an order of magnitude higher than our approach"
+        },
+        {
+          "field": "outputs[0]",
+          "value": "computation time and peak accuracy per predictor",
+          "verdict": "supported",
+          "reason": "The cited source text supports this field.",
+          "chunk_id": "sni-method:chunk:0002",
+          "support_quote": "while ARIMA achieves slightly higher peak accuracy, its computational cost is nearly an order of magnitude higher than our approach"
+        },
+        {
+          "field": "conditions[0]",
+          "value": "text cites Reddit for a separate 92.06% vs 91.36% comparison",
+          "verdict": "supported",
+          "reason": "The cited source text supports this field.",
+          "chunk_id": "sni-method:chunk:0002",
+          "support_quote": "while ARIMA achieves slightly higher peak accuracy, its computational cost is nearly an order of magnitude higher than our approach"
+        },
+        {
+          "field": "unknowns[0]",
+          "value": "dataset used for Table I",
+          "verdict": "supported",
+          "reason": "The cited excerpt does not provide this information.",
+          "absence_reason": "The cited excerpt does not provide this information."
+        },
+        {
+          "field": "unknowns[1]",
+          "value": "why the Table I and in-text accuracies differ",
+          "verdict": "supported",
+          "reason": "The cited excerpt does not provide this information.",
+          "absence_reason": "The cited excerpt does not provide this information."
+        }
+      ]
+    },
+    {
+      "record_id": "record-16",
+      "representation": "distillation",
+      "criterion": "cited_chunk_support.v1",
+      "fields": [
+        {
+          "field": "summary",
+          "value": "FreshGNN reports a 3.4x to 20.5x training speedup on ogbn-papers100M and MAG240M. It also reports a 59% memory access reduction with less than 1% impact on test accuracy.",
+          "verdict": "supported",
+          "reason": "The cited source text supports this field.",
+          "chunk_id": "W4396628137:chunk:0001",
+          "support_quote": "accelerate the training speed on large graph datasets such as ogbn-papers100M and MAG240M by 3.4× up to 20.5× and reduce the memory access by 59%, with less than 1% influence on test accuracy."
+        },
+        {
+          "field": "unknowns[0]",
+          "value": "The baseline systems used for the speedups are unnamed.",
+          "verdict": "supported",
+          "reason": "The cited excerpt does not provide this information.",
+          "absence_reason": "The cited excerpt does not provide this information."
+        },
+        {
+          "field": "unknowns[1]",
+          "value": "Hardware configuration is not given.",
+          "verdict": "supported",
+          "reason": "The cited excerpt does not provide this information.",
+          "absence_reason": "The cited excerpt does not provide this information."
+        }
+      ]
+    },
+    {
+      "record_id": "record-17",
+      "representation": "distillation",
+      "criterion": "cited_chunk_support.v1",
+      "fields": [
+        {
+          "field": "summary",
+          "value": "SNI-GNN pairs each node's GPU with a SmartNIC (DPU) that holds historical embedding caches and predicts remote embeddings in the network to mitigate staleness. Training alternates Sync Epochs, where fresh embeddings are exchanged and DPU caches updated, with Stale Epochs, where DPUs supply predicted embeddings. The design is motivated by the observation that embeddings evolve smoothly and that per-dimension modeling is too costly for SmartNICs. No DPU is used by the system.",
+          "verdict": "contradicted",
+          "reason": "The source explicitly uses a SmartNIC (DPU), contradicting the final sentence that no DPU is used.",
+          "disputed_field": "summary"
+        },
+        {
+          "field": "unknowns[0]",
+          "value": "Hardware specifics of the SmartNIC/DPU are not given in the excerpt.",
+          "verdict": "supported",
+          "reason": "The cited excerpt does not provide this information.",
+          "absence_reason": "The cited excerpt does not provide this information."
+        },
+        {
+          "field": "unknowns[1]",
+          "value": "The graph partitioning method is not specified.",
+          "verdict": "supported",
+          "reason": "The cited excerpt does not provide this information.",
+          "absence_reason": "The cited excerpt does not provide this information."
+        }
+      ]
+    },
+    {
+      "record_id": "record-18",
+      "representation": "atom",
+      "criterion": "cited_chunk_support.v1",
+      "fields": [
+        {
+          "field": "statement",
+          "value": "SAT trains the embedding predictor and the distributed GNN alternately using an online algorithm and provides a convergence analysis.",
+          "verdict": "supported",
+          "reason": "The cited source text supports this field.",
+          "chunk_id": "W4409983225:chunk:0001",
+          "support_quote": "We propose an online algorithm to train the embedding predictor and the distributed GNN alternatively and further provide a convergence analysis."
+        },
+        {
+          "field": "inputs[0]",
+          "value": "distributed GNN",
+          "verdict": "supported",
+          "reason": "The cited source text supports this field.",
+          "chunk_id": "W4409983225:chunk:0001",
+          "support_quote": "We propose an online algorithm to train the embedding predictor and the distributed GNN alternatively and further provide a convergence analysis."
+        },
+        {
+          "field": "inputs[1]",
+          "value": "embedding predictor",
+          "verdict": "supported",
+          "reason": "The cited source text supports this field.",
+          "chunk_id": "W4409983225:chunk:0001",
+          "support_quote": "We propose an online algorithm to train the embedding predictor and the distributed GNN alternatively and further provide a convergence analysis."
+        },
+        {
+          "field": "outputs[0]",
+          "value": "alternately trained models",
+          "verdict": "supported",
+          "reason": "The cited source text supports this field.",
+          "chunk_id": "W4409983225:chunk:0001",
+          "support_quote": "We propose an online algorithm to train the embedding predictor and the distributed GNN alternatively and further provide a convergence analysis."
+        },
+        {
+          "field": "conditions[0]",
+          "value": "online training",
+          "verdict": "supported",
+          "reason": "The cited source text supports this field.",
+          "chunk_id": "W4409983225:chunk:0001",
+          "support_quote": "We propose an online algorithm to train the embedding predictor and the distributed GNN alternatively and further provide a convergence analysis."
+        },
+        {
+          "field": "unknowns[0]",
+          "value": "the convergence rate",
+          "verdict": "supported",
+          "reason": "The cited excerpt does not provide this information.",
+          "absence_reason": "The cited excerpt does not provide this information."
+        },
+        {
+          "field": "unknowns[1]",
+          "value": "quantitative results",
+          "verdict": "supported",
+          "reason": "The cited excerpt does not provide this information.",
+          "absence_reason": "The cited excerpt does not provide this information."
+        }
+      ]
+    },
+    {
+      "record_id": "record-19",
+      "representation": "atom",
+      "criterion": "cited_chunk_support.v1",
+      "fields": [
+        {
+          "field": "statement",
+          "value": "SNI-GNN mitigates embedding staleness by predicting current values of remote embeddings within the network on SmartNICs (DPUs), alternating Sync Epochs (fresh embeddings exchanged, DPU caches updated) and Stale Epochs (DPUs supply predicted embeddings to local GPUs).",
+          "verdict": "supported",
+          "reason": "The cited source text supports this field.",
+          "chunk_id": "sni-method:chunk:0001",
+          "support_quote": "The architecture supports two operational modes: Sync Epochs, where fresh embeddings are exchanged between nodes and DPU caches are updated, and Stale Epochs, where DPUs supply predicted embeddings to local GPUs."
+        },
+        {
+          "field": "inputs[0]",
+          "value": "one-time graph partitioning into per-node subgraphs",
+          "verdict": "supported",
+          "reason": "The cited source text supports this field.",
+          "chunk_id": "sni-method:chunk:0001",
+          "support_quote": "The architecture supports two operational modes: Sync Epochs, where fresh embeddings are exchanged between nodes and DPU caches are updated, and Stale Epochs, where DPUs supply predicted embeddings to local GPUs."
+        },
+        {
+          "field": "inputs[1]",
+          "value": "historical embedding caches on DPU",
+          "verdict": "supported",
+          "reason": "The cited source text supports this field.",
+          "chunk_id": "sni-method:chunk:0001",
+          "support_quote": "The architecture supports two operational modes: Sync Epochs, where fresh embeddings are exchanged between nodes and DPU caches are updated, and Stale Epochs, where DPUs supply predicted embeddings to local GPUs."
+        },
+        {
+          "field": "outputs[0]",
+          "value": "predicted remote embeddings supplied to local GPU during stale epochs",
+          "verdict": "supported",
+          "reason": "The cited source text supports this field.",
+          "chunk_id": "sni-method:chunk:0001",
+          "support_quote": "The architecture supports two operational modes: Sync Epochs, where fresh embeddings are exchanged between nodes and DPU caches are updated, and Stale Epochs, where DPUs supply predicted embeddings to local GPUs."
+        },
+        {
+          "field": "conditions[0]",
+          "value": "each node has no GPU",
+          "verdict": "contradicted",
+          "reason": "The source explicitly says each node consists of a GPU.",
+          "disputed_field": "conditions[0]"
+        },
+        {
+          "field": "unknowns[0]",
+          "value": "the partitioning method used",
+          "verdict": "supported",
+          "reason": "The cited excerpt does not provide this information.",
+          "absence_reason": "The cited excerpt does not provide this information."
+        },
+        {
+          "field": "unknowns[1]",
+          "value": "how the interval s is chosen in practice",
+          "verdict": "supported",
+          "reason": "The cited excerpt does not provide this information.",
+          "absence_reason": "The cited excerpt does not provide this information."
+        }
+      ]
+    },
+    {
+      "record_id": "record-20",
+      "representation": "atom",
+      "criterion": "cited_chunk_support.v1",
+      "fields": [
+        {
+          "field": "statement",
+          "value": "FreshGNN uses a historical cache of node embeddings in mini-batch training. Its cache policy combines gradient-based and staleness criteria to select which embeddings are stable enough to cache.",
+          "verdict": "supported",
+          "reason": "The cited source text supports this field.",
+          "chunk_id": "W4396628137:chunk:0001",
+          "support_quote": "the corresponding cache policy is designed, using a combination of gradient-based and staleness criteria, to selectively screen those embeddings which are relatively stable and can be cached"
+        },
+        {
+          "field": "inputs[0]",
+          "value": "node embeddings",
+          "verdict": "supported",
+          "reason": "The cited source text supports this field.",
+          "chunk_id": "W4396628137:chunk:0001",
+          "support_quote": "the corresponding cache policy is designed, using a combination of gradient-based and staleness criteria, to selectively screen those embeddings which are relatively stable and can be cached"
+        },
+        {
+          "field": "inputs[1]",
+          "value": "gradient and staleness criteria",
+          "verdict": "supported",
+          "reason": "The cited source text supports this field.",
+          "chunk_id": "W4396628137:chunk:0001",
+          "support_quote": "the corresponding cache policy is designed, using a combination of gradient-based and staleness criteria, to selectively screen those embeddings which are relatively stable and can be cached"
+        },
+        {
+          "field": "outputs[0]",
+          "value": "selective historical cache",
+          "verdict": "supported",
+          "reason": "The cited source text supports this field.",
+          "chunk_id": "W4396628137:chunk:0001",
+          "support_quote": "the corresponding cache policy is designed, using a combination of gradient-based and staleness criteria, to selectively screen those embeddings which are relatively stable and can be cached"
+        },
+        {
+          "field": "conditions[0]",
+          "value": "mini-batch training",
+          "verdict": "supported",
+          "reason": "The cited source text supports this field.",
+          "chunk_id": "W4396628137:chunk:0001",
+          "support_quote": "the corresponding cache policy is designed, using a combination of gradient-based and staleness criteria, to selectively screen those embeddings which are relatively stable and can be cached"
+        },
+        {
+          "field": "unknowns[0]",
+          "value": "exact thresholds",
+          "verdict": "supported",
+          "reason": "The cited excerpt does not provide this information.",
+          "absence_reason": "The cited excerpt does not provide this information."
+        }
+      ]
+    },
+    {
+      "record_id": "record-21",
+      "representation": "atom",
+      "criterion": "cited_chunk_support.v1",
+      "fields": [
+        {
+          "field": "statement",
+          "value": "FreshGNN reportedly accelerates training on ogbn-papers100M and MAG240M by 3.4× up to 20.5×. It reduces memory access by 59% with less than 1% influence on test accuracy.",
+          "verdict": "supported",
+          "reason": "The cited source text supports this field.",
+          "chunk_id": "W4396628137:chunk:0001",
+          "support_quote": "accelerate the training speed on large graph datasets such as ogbn-papers100M and MAG240M by 3.4× up to 20.5× and reduce the memory access by 59%, with less than 1% influence on test accuracy"
+        },
+        {
+          "field": "inputs[0]",
+          "value": "ogbn-papers100M",
+          "verdict": "supported",
+          "reason": "The cited source text supports this field.",
+          "chunk_id": "W4396628137:chunk:0001",
+          "support_quote": "accelerate the training speed on large graph datasets such as ogbn-papers100M and MAG240M by 3.4× up to 20.5× and reduce the memory access by 59%, with less than 1% influence on test accuracy"
+        },
+        {
+          "field": "inputs[1]",
+          "value": "MAG240M",
+          "verdict": "supported",
+          "reason": "The cited source text supports this field.",
+          "chunk_id": "W4396628137:chunk:0001",
+          "support_quote": "accelerate the training speed on large graph datasets such as ogbn-papers100M and MAG240M by 3.4× up to 20.5× and reduce the memory access by 59%, with less than 1% influence on test accuracy"
+        },
+        {
+          "field": "outputs[0]",
+          "value": "speedup and memory-access reduction",
+          "verdict": "supported",
+          "reason": "The cited source text supports this field.",
+          "chunk_id": "W4396628137:chunk:0001",
+          "support_quote": "accelerate the training speed on large graph datasets such as ogbn-papers100M and MAG240M by 3.4× up to 20.5× and reduce the memory access by 59%, with less than 1% influence on test accuracy"
+        },
+        {
+          "field": "conditions[0]",
+          "value": "paired with complementary system enhancements",
+          "verdict": "supported",
+          "reason": "The cited source text supports this field.",
+          "chunk_id": "W4396628137:chunk:0001",
+          "support_quote": "accelerate the training speed on large graph datasets such as ogbn-papers100M and MAG240M by 3.4× up to 20.5× and reduce the memory access by 59%, with less than 1% influence on test accuracy"
+        },
+        {
+          "field": "unknowns[0]",
+          "value": "the baselines compared against",
+          "verdict": "supported",
+          "reason": "The cited excerpt does not provide this information.",
+          "absence_reason": "The cited excerpt does not provide this information."
+        }
+      ]
+    },
+    {
+      "record_id": "record-22",
+      "representation": "distillation",
+      "criterion": "cited_chunk_support.v1",
+      "fields": [
+        {
+          "field": "summary",
+          "value": "Sift has three components:\n- an evaluator,\n- a sawtooth-like matrix rearrangement,\n- a hybrid parallel framework.\n\nIt reports up to 72% better total training performance and up to 21% better convergence speed than state-of-the-art baselines.",
+          "verdict": "supported",
+          "reason": "The cited source text supports this field.",
+          "chunk_id": "W7160826828:chunk:0001",
+          "support_quote": "outperforming the state-of-the-art baselines by up to 72% in total training performance and up to 21% in convergence speed."
+        },
+        {
+          "field": "unknowns[0]",
+          "value": "The datasets and baselines are not named.",
+          "verdict": "supported",
+          "reason": "The cited excerpt does not provide this information.",
+          "absence_reason": "The cited excerpt does not provide this information."
+        },
+        {
+          "field": "unknowns[1]",
+          "value": "The scale of the near-linear speedup is unspecified.",
+          "verdict": "supported",
+          "reason": "The cited excerpt does not provide this information.",
+          "absence_reason": "The cited excerpt does not provide this information."
+        }
+      ]
+    },
+    {
+      "record_id": "record-23",
+      "representation": "distillation",
+      "criterion": "cited_chunk_support.v1",
+      "fields": [
+        {
+          "field": "summary",
+          "value": "SAT trains the embedding predictor and the distributed GNN alternately with an online algorithm. The authors provide a convergence analysis and report better performance and convergence speed on multiple large-scale datasets.",
+          "verdict": "supported",
+          "reason": "The cited source text supports this field.",
+          "chunk_id": "W4409983225:chunk:0001",
+          "support_quote": "We propose an online algorithm to train the embedding predictor and the distributed GNN alternatively and further provide a convergence analysis."
+        },
+        {
+          "field": "unknowns[0]",
+          "value": "The form of the convergence guarantee is unstated.",
+          "verdict": "supported",
+          "reason": "The cited excerpt does not provide this information.",
+          "absence_reason": "The cited excerpt does not provide this information."
+        },
+        {
+          "field": "unknowns[1]",
+          "value": "The predictor's training overhead is unreported.",
+          "verdict": "supported",
+          "reason": "The cited excerpt does not provide this information.",
+          "absence_reason": "The cited excerpt does not provide this information."
+        }
+      ]
+    },
+    {
+      "record_id": "record-24",
+      "representation": "atom",
+      "criterion": "cited_chunk_support.v1",
+      "fields": [
+        {
+          "field": "statement",
+          "value": "SAT models GNN embedding evolution as a temporal graph and builds a model on it to predict future embeddings, alleviating the staleness of cached historical embeddings.",
+          "verdict": "supported",
+          "reason": "The cited source text supports this field.",
+          "chunk_id": "W4409983225:chunk:0001",
+          "support_quote": "The key idea of SAT is to model the GNN’s embedding evolution as a temporal graph and build a model upon it to predict future embedding"
+        },
+        {
+          "field": "inputs[0]",
+          "value": "cached historical embeddings",
+          "verdict": "supported",
+          "reason": "The cited source text supports this field.",
+          "chunk_id": "W4409983225:chunk:0001",
+          "support_quote": "The key idea of SAT is to model the GNN’s embedding evolution as a temporal graph and build a model upon it to predict future embedding"
+        },
+        {
+          "field": "outputs[0]",
+          "value": "predicted future embeddings",
+          "verdict": "supported",
+          "reason": "The cited source text supports this field.",
+          "chunk_id": "W4409983225:chunk:0001",
+          "support_quote": "The key idea of SAT is to model the GNN’s embedding evolution as a temporal graph and build a model upon it to predict future embedding"
+        },
+        {
+          "field": "conditions[0]",
+          "value": "distributed GNN training with historical value approximation",
+          "verdict": "supported",
+          "reason": "The cited source text supports this field.",
+          "chunk_id": "W4409983225:chunk:0001",
+          "support_quote": "The key idea of SAT is to model the GNN’s embedding evolution as a temporal graph and build a model upon it to predict future embedding"
+        },
+        {
+          "field": "unknowns[0]",
+          "value": "the predictor architecture",
+          "verdict": "supported",
+          "reason": "The cited excerpt does not provide this information.",
+          "absence_reason": "The cited excerpt does not provide this information."
+        }
+      ]
+    },
+    {
+      "record_id": "record-25",
+      "representation": "distillation",
+      "criterion": "cited_chunk_support.v1",
+      "fields": [
+        {
+          "field": "summary",
+          "value": "SAT (Staleness-Alleviated Training) treats the problem of cached historical embeddings, which carry staleness and convergence issues, in distributed GNN training. It models embedding evolution as a temporal graph and predicts future embeddings to reduce staleness adaptively.",
+          "verdict": "supported",
+          "reason": "The cited source text supports this field.",
+          "chunk_id": "W4409983225:chunk:0001",
+          "support_quote": "The key idea of SAT is to model the GNN’s embedding evolution as a temporal graph and build a model upon it to predict future embedding"
+        },
+        {
+          "field": "unknowns[0]",
+          "value": "The predictor architecture is not detailed in the abstract.",
+          "verdict": "supported",
+          "reason": "The cited excerpt does not provide this information.",
+          "absence_reason": "The cited excerpt does not provide this information."
+        },
+        {
+          "field": "unknowns[1]",
+          "value": "Specific datasets and numbers are not given.",
+          "verdict": "supported",
+          "reason": "The cited excerpt does not provide this information.",
+          "absence_reason": "The cited excerpt does not provide this information."
+        }
+      ]
+    },
+    {
+      "record_id": "record-26",
+      "representation": "distillation",
+      "criterion": "cited_chunk_support.v1",
+      "fields": [
+        {
+          "field": "summary",
+          "value": "Sancus is a decentralized full-graph GNN system that adaptively skips broadcasts using bounded embedding staleness metrics. It relies on cached historical embeddings, and the authors claim bounded embedding and gradient errors with a convergence guarantee.",
+          "verdict": "supported",
+          "reason": "The cited source text supports this field.",
+          "chunk_id": "W4407013152:chunk:0001",
+          "support_quote": "By introducing a set of novel bounded embedding staleness metrics and adaptively skipping broadcasts, Sancus abstracts decentralized GNN processing as sequential matrix multiplication and uses historical embeddings via cache."
+        },
+        {
+          "field": "unknowns[0]",
+          "value": "The staleness metric definitions are not provided.",
+          "verdict": "supported",
+          "reason": "The cited excerpt does not provide this information.",
+          "absence_reason": "The cited excerpt does not provide this information."
+        },
+        {
+          "field": "unknowns[1]",
+          "value": "The convergence rate is not stated.",
+          "verdict": "supported",
+          "reason": "The cited excerpt does not provide this information.",
+          "absence_reason": "The cited excerpt does not provide this information."
+        }
+      ]
+    },
+    {
+      "record_id": "record-27",
+      "representation": "atom",
+      "criterion": "cited_chunk_support.v1",
+      "fields": [
+        {
+          "field": "statement",
+          "value": "The predictor estimates an embedding as an EMA baseline (alpha=0.3) plus a trend term Δt·Φ_v·exp(-λΔt) with λ=0.2. Φ_v is a weighted average of recent slopes with weights exp(-|τ_latest-τ_k|/5).",
+          "verdict": "supported",
+          "reason": "The cited source text supports this field.",
+          "chunk_id": "sni-method:chunk:0001",
+          "support_quote": "is an exponential-moving-average (EMA) baseline (we set $\\alpha=0.3$ in our implementation)."
+        },
+        {
+          "field": "inputs[0]",
+          "value": "circular buffer H_v of K timestamped embeddings",
+          "verdict": "supported",
+          "reason": "The cited source text supports this field.",
+          "chunk_id": "sni-method:chunk:0001",
+          "support_quote": "is an exponential-moving-average (EMA) baseline (we set $\\alpha=0.3$ in our implementation)."
+        },
+        {
+          "field": "inputs[1]",
+          "value": "current step t",
+          "verdict": "supported",
+          "reason": "The cited source text supports this field.",
+          "chunk_id": "sni-method:chunk:0001",
+          "support_quote": "is an exponential-moving-average (EMA) baseline (we set $\\alpha=0.3$ in our implementation)."
+        },
+        {
+          "field": "outputs[0]",
+          "value": "predicted embedding ĥ_v^(t)",
+          "verdict": "supported",
+          "reason": "The cited source text supports this field.",
+          "chunk_id": "sni-method:chunk:0001",
+          "support_quote": "is an exponential-moving-average (EMA) baseline (we set $\\alpha=0.3$ in our implementation)."
+        },
+        {
+          "field": "conditions[0]",
+          "value": "alpha=0.3, lambda=0.2 in the implementation",
+          "verdict": "supported",
+          "reason": "The cited source text supports this field.",
+          "chunk_id": "sni-method:chunk:0001",
+          "support_quote": "is an exponential-moving-average (EMA) baseline (we set $\\alpha=0.3$ in our implementation)."
+        },
+        {
+          "field": "unknowns[0]",
+          "value": "the buffer capacity K value",
+          "verdict": "supported",
+          "reason": "The cited excerpt does not provide this information.",
+          "absence_reason": "The cited excerpt does not provide this information."
+        },
+        {
+          "field": "unknowns[1]",
+          "value": "sensitivity to alpha and lambda",
+          "verdict": "supported",
+          "reason": "The cited excerpt does not provide this information.",
+          "absence_reason": "The cited excerpt does not provide this information."
+        }
+      ]
+    }
+  ]
+}

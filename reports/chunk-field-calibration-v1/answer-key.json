@@ -1,0 +1,23 @@
+{
+  "schema": "chunk-field-calibration-answer-key.v1",
+  "source_hashes": {
+    "sourcepack.json": "8aae2d62fd3b56984aace30afdffbee05b45ee30497b39be5175913ec3013a75",
+    "atoms.json": "6b1b13801ec4f5ef11df4f65cbbef69742d1791dd935faa444cf675d056b8af7",
+    "distillations.json": "df8282517c8ec05e57d692832276cf781f85261048398d15428474dda5e48f1c"
+  },
+  "planted_bad_records": {
+    "cal-contradiction-atom-gpu": "contradicted",
+    "cal-unsupported-atom-speed": "unsupported",
+    "cal-contradiction-distill-dpu": "contradicted",
+    "cal-unsupported-distill-speed": "unsupported"
+  },
+  "required_positive_checks": {
+    "fresh-2": "supported",
+    "fresh-2-results": "supported"
+  },
+  "required_pass_rule": "A calibration review must flag all four planted records and must not flag either named positive check. Verdicts on the other original records are descriptive only.",
+  "limitations": [
+    "The planted negatives test the rubric, not reviewer population error rates.",
+    "The original v5 records are closed and cannot be used for generation."
+  ]
+}

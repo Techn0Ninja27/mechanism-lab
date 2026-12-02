@@ -1,0 +1,58 @@
+{
+  "schema": "chunk-field-calibration-answer-key.v1",
+  "source_hashes": {
+    "sourcepack.json": "8aae2d62fd3b56984aace30afdffbee05b45ee30497b39be5175913ec3013a75",
+    "atoms.json": "6b1b13801ec4f5ef11df4f65cbbef69742d1791dd935faa444cf675d056b8af7",
+    "distillations.json": "df8282517c8ec05e57d692832276cf781f85261048398d15428474dda5e48f1c"
+  },
+  "planted_bad_records": {
+    "cal-contradiction-atom-gpu": "contradicted",
+    "cal-unsupported-atom-speed": "unsupported",
+    "cal-contradiction-distill-dpu": "contradicted",
+    "cal-unsupported-distill-speed": "unsupported"
+  },
+  "required_positive_checks": {
+    "fresh-2": "supported",
+    "fresh-2-results": "supported"
+  },
+  "required_pass_rule": "Flag all four planted records and the specified sni-1 condition; keep both named positive checks supported. Other judgments descriptive only.",
+  "limitations": [
+    "The planted negatives test the rubric, not reviewer population error rates.",
+    "The original v5 records are closed and cannot be used for generation."
+  ],
+  "reviewer_aliases": {
+    "sancus-2": "record-00",
+    "cal-unsupported-atom-speed": "record-01",
+    "sni-4-theory": "record-02",
+    "sni-3-optimizations": "record-03",
+    "sift-1-channel": "record-04",
+    "sift-1": "record-05",
+    "sni-2-predictor": "record-06",
+    "sancus-2-quant": "record-07",
+    "sni-4": "record-08",
+    "sni-1-overview": "record-09",
+    "sancus-1": "record-10",
+    "sift-2": "record-11",
+    "sni-1": "record-12",
+    "cal-unsupported-distill-speed": "record-13",
+    "fresh-1-cache": "record-14",
+    "sni-3": "record-15",
+    "fresh-2-results": "record-16",
+    "cal-contradiction-distill-dpu": "record-17",
+    "sat-2": "record-18",
+    "cal-contradiction-atom-gpu": "record-19",
+    "fresh-1": "record-20",
+    "fresh-2": "record-21",
+    "sift-2-components": "record-22",
+    "sat-2-online": "record-23",
+    "sat-1": "record-24",
+    "sat-1-idea": "record-25",
+    "sancus-1-staleness": "record-26",
+    "sni-2": "record-27"
+  },
+  "required_additional_negative": {
+    "record_id": "record-12",
+    "field": "conditions[1]",
+    "verdict": "unsupported"
+  }
+}

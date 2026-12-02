@@ -1,0 +1,322 @@
+{
+  "check": "pack",
+  "ok": true,
+  "failures": [],
+  "warnings": [
+    "source 'sni-method' is 72.6% of all pack characters"
+  ],
+  "argv": [
+    "parity_check.py",
+    "pack",
+    "/Users/altaiavdil/Proga/research/experiments/alien-science/upstream/results/generation-comparison-campaign2-preflight-63c8e24/sourcepack.json",
+    "--root",
+    "/Users/altaiavdil/Proga/research/experiments/alien-science/upstream/results/gnn-useful-proposal-v1",
+    "--rendered-from-module",
+    "/private/tmp/claude-501/-Users-altaiavdil-Proga-research/49498e61-e8b9-4cfe-b916-c397b037799f/scratchpad/audit9/commit/scripts/prepare_chunk_representations.py:render_source_context"
+  ],
+  "checker": {
+    "path": "/Users/altaiavdil/Proga/research/experiments/alien-science/upstream/reports/generation-comparison-review-claude-v1/parity_check.py",
+    "sha256": "8bcbdd022a20bf05e221721ea0d30b28f1047eb1e68769d79b4a99c958d2d6f3",
+    "bytes": 100160
+  },
+  "inputs": [
+    {
+      "path": "/Users/altaiavdil/Proga/research/experiments/alien-science/upstream/results/generation-comparison-campaign2-preflight-63c8e24/sourcepack.json",
+      "sha256": "8aae2d62fd3b56984aace30afdffbee05b45ee30497b39be5175913ec3013a75",
+      "bytes": 28214,
+      "role": "pack"
+    },
+    {
+      "path": "/Users/altaiavdil/Proga/research/experiments/alien-science/upstream/reports/generation-comparison-review-claude-v1/forbidden_patterns.txt",
+      "sha256": "25eb44cf0e1ad2ea96f3d6b612f62876d0fe2dad2380cefa5e7299250a3661d6",
+      "bytes": 803,
+      "role": "forbid_file"
+    },
+    {
+      "path": "/private/tmp/claude-501/-Users-altaiavdil-Proga-research/49498e61-e8b9-4cfe-b916-c397b037799f/scratchpad/audit9/commit/scripts/prepare_chunk_representations.py",
+      "sha256": "24e7edbb4a5c51bd0feb7a4d256514cc04588f6c11a63283e0eab1cd1fe9ea14",
+      "bytes": 17220,
+      "role": "render_module"
+    }
+  ],
+  "schema_version": "sourcepack.v1",
+  "source_count": 5,
+  "chunk_count": 9,
+  "total_chunk_chars": 22524,
+  "limits": {
+    "max_total_chars": 28000,
+    "chunk_chars": 3500,
+    "included_chars": 22524,
+    "truncated_source_count": 0
+  },
+  "sources_by_evidence_level": {
+    "full_text": [
+      "sni-method"
+    ],
+    "abstract": [
+      "W4396628137",
+      "W4407013152",
+      "W4409983225",
+      "W7160826828"
+    ]
+  },
+  "abstract_only_sources": [
+    "W4396628137",
+    "W4407013152",
+    "W4409983225",
+    "W7160826828"
+  ],
+  "full_text_sources": [
+    "sni-method"
+  ],
+  "chars_by_evidence_level": {
+    "full_text": 16355,
+    "abstract": 6169
+  },
+  "recorded_digest": "ba6909f189498cce1e90c4d6b7cf2c5674b5ffd726da28496209716129842dae",
+  "recomputed_body_digest": "ba6909f189498cce1e90c4d6b7cf2c5674b5ffd726da28496209716129842dae",
+  "digest_matches": true,
+  "canonical_pack_sha256": "2358ce56c24ef041773388807c9a235ce8030746dd65a1e060602b0285dd772a",
+  "file_sha256": "8aae2d62fd3b56984aace30afdffbee05b45ee30497b39be5175913ec3013a75",
+  "sources": [
+    {
+      "id": "sni-method",
+      "title": "SNI-GNN Section IV methods and analysis",
+      "evidence_level": "full_text",
+      "chunk_chars": 16355,
+      "share_of_pack": 0.7261,
+      "chunks": 5,
+      "contiguous_segments": 1,
+      "recorded_content_chars": 16359,
+      "recorded_included_chars": 16355,
+      "recorded_chunk_count": 5,
+      "recorded_total_chunk_count": 5,
+      "truncated": false,
+      "omitted_chunks": 0,
+      "content_sha256": "04fdf898891add3548c0a846fd1811b1d7383acb8b5e2fe78d60323c7e6ffa1c",
+      "file_sha256": "04fdf898891add3548c0a846fd1811b1d7383acb8b5e2fe78d60323c7e6ffa1c",
+      "file_sha256_matches_recorded": true,
+      "chunks_reconstruct_file": true
+    },
+    {
+      "id": "W4396628137",
+      "title": "FreshGNN: Reducing Memory Access via Stable Historical Embeddings for Graph Neural Network Training",
+      "evidence_level": "abstract",
+      "chunk_chars": 1618,
+      "share_of_pack": 0.0718,
+      "chunks": 1,
+      "contiguous_segments": 1,
+      "recorded_content_chars": 1619,
+      "recorded_included_chars": 1618,
+      "recorded_chunk_count": 1,
+      "recorded_total_chunk_count": 1,
+      "truncated": false,
+      "omitted_chunks": 0,
+      "content_sha256": "130a8bd744dd9230480f7f1a1795f8cc83fd4cb4b404439b630ea0e2bfd1ffce",
+      "file_sha256": "130a8bd744dd9230480f7f1a1795f8cc83fd4cb4b404439b630ea0e2bfd1ffce",
+      "file_sha256_matches_recorded": true,
+      "chunks_reconstruct_file": true
+    },
+    {
+      "id": "W4407013152",
+      "title": "From Sancus to Sancus $$^q$$: staleness and quantization-aware full-graph decentralized training in graph neural networks",
+      "evidence_level": "abstract",
+      "chunk_chars": 1392,
+      "share_of_pack": 0.0618,
+      "chunks": 1,
+      "contiguous_segments": 1,
+      "recorded_content_chars": 1393,
+      "recorded_included_chars": 1392,
+      "recorded_chunk_count": 1,
+      "recorded_total_chunk_count": 1,
+      "truncated": false,
+      "omitted_chunks": 0,
+      "content_sha256": "0eb8e1dc766628b50a961da7b504b9083e6b62b1d5d23bf588e34a8c2e686c8b",
+      "file_sha256": "0eb8e1dc766628b50a961da7b504b9083e6b62b1d5d23bf588e34a8c2e686c8b",
+      "file_sha256_matches_recorded": true,
+      "chunks_reconstruct_file": true
+    },
+    {
+      "id": "W4409983225",
+      "title": "Staleness-Alleviated Distributed GNN Training via Online Dynamic-Embedding Prediction",
+      "evidence_level": "abstract",
+      "chunk_chars": 1734,
+      "share_of_pack": 0.077,
+      "chunks": 1,
+      "contiguous_segments": 1,
+      "recorded_content_chars": 1735,
+      "recorded_included_chars": 1734,
+      "recorded_chunk_count": 1,
+      "recorded_total_chunk_count": 1,
+      "truncated": false,
+      "omitted_chunks": 0,
+      "content_sha256": "8270d505c8367807c4d1d05bffe5ee87b9dc0ac222c84ce9c85b293812b19301",
+      "file_sha256": "8270d505c8367807c4d1d05bffe5ee87b9dc0ac222c84ce9c85b293812b19301",
+      "file_sha256_matches_recorded": true,
+      "chunks_reconstruct_file": true
+    },
+    {
+      "id": "W7160826828",
+      "title": "Sift: Channel-Wise Historical Embedding for High Efficiency Distributed Graph Neural Network Training with Accuracy Guarantee",
+      "evidence_level": "abstract",
+      "chunk_chars": 1425,
+      "share_of_pack": 0.0633,
+      "chunks": 1,
+      "contiguous_segments": 1,
+      "recorded_content_chars": 1426,
+      "recorded_included_chars": 1425,
+      "recorded_chunk_count": 1,
+      "recorded_total_chunk_count": 1,
+      "truncated": false,
+      "omitted_chunks": 0,
+      "content_sha256": "b2d560cee7ecc551272cd79e1053f9729be55af894a56f344cabddf36e8c061f",
+      "file_sha256": "b2d560cee7ecc551272cd79e1053f9729be55af894a56f344cabddf36e8c061f",
+      "file_sha256_matches_recorded": true,
+      "chunks_reconstruct_file": true
+    }
+  ],
+  "chunks": [
+    {
+      "id": "sni-method:chunk:0001",
+      "source_id": "sni-method",
+      "chars": 3486,
+      "start_line": 1,
+      "end_line": 30,
+      "text_sha256": "25b469e50c09f17c10d4c7b9a47c4adb4134b86711fe111acfa98e17a105d5df"
+    },
+    {
+      "id": "sni-method:chunk:0002",
+      "source_id": "sni-method",
+      "chars": 3439,
+      "start_line": 31,
+      "end_line": 70,
+      "text_sha256": "acdcccdb8ba365aacf908690635e1a1317fae7d7d6b97b45e35a6ccf12da44ad"
+    },
+    {
+      "id": "sni-method:chunk:0003",
+      "source_id": "sni-method",
+      "chars": 3415,
+      "start_line": 71,
+      "end_line": 81,
+      "text_sha256": "464e7605c0ba96c979474e42f3f8586f212d588399140fe5a59fae346ddcfff3"
+    },
+    {
+      "id": "sni-method:chunk:0004",
+      "source_id": "sni-method",
+      "chars": 3392,
+      "start_line": 82,
+      "end_line": 111,
+      "text_sha256": "5314daf65f8166432853a95007c5b89d47422b643a47fb90e84038639cf39ebb"
+    },
+    {
+      "id": "sni-method:chunk:0005",
+      "source_id": "sni-method",
+      "chars": 2623,
+      "start_line": 112,
+      "end_line": 143,
+      "text_sha256": "47168153c1c670d209a9997af1b16366fb1b4825b115e4eb8db0d249e48d5c85"
+    },
+    {
+      "id": "W4396628137:chunk:0001",
+      "source_id": "W4396628137",
+      "chars": 1618,
+      "start_line": 1,
+      "end_line": 2,
+      "text_sha256": "5300409dee908489832ea5f43111f36ed958fb7383265ad2a1e682f34888b12a"
+    },
+    {
+      "id": "W4407013152:chunk:0001",
+      "source_id": "W4407013152",
+      "chars": 1392,
+      "start_line": 1,
+      "end_line": 2,
+      "text_sha256": "b01ec1b2f3fc998c85355dc1923996e7a398480266363728dcc19f85bbc58319"
+    },
+    {
+      "id": "W4409983225:chunk:0001",
+      "source_id": "W4409983225",
+      "chars": 1734,
+      "start_line": 1,
+      "end_line": 2,
+      "text_sha256": "406071f31dfe8e0a61224235bfbca6188dee8eda65e2005e826455bf907abd78"
+    },
+    {
+      "id": "W7160826828:chunk:0001",
+      "source_id": "W7160826828",
+      "chars": 1425,
+      "start_line": 1,
+      "end_line": 2,
+      "text_sha256": "fa001e14a569e65479cfce76316b49090db628c1aed93df652f8028445b76bab"
+    }
+  ],
+  "forbidden_pattern_hits_in_pack_text": [],
+  "rendered": {
+    "module": "/private/tmp/claude-501/-Users-altaiavdil-Proga-research/49498e61-e8b9-4cfe-b916-c397b037799f/scratchpad/audit9/commit/scripts/prepare_chunk_representations.py",
+    "function": "render_source_context",
+    "module_sha256": "24e7edbb4a5c51bd0feb7a4d256514cc04588f6c11a63283e0eab1cd1fe9ea14",
+    "pack_argument_mutated": false,
+    "shape": "chunks",
+    "chunk_ids_identical_and_in_order": true,
+    "chunk_differences": [
+      {
+        "chunk_id": "sni-method:chunk:0001",
+        "source_id": "sni-method",
+        "pack_chars": 3486,
+        "rendered_chars": 3414,
+        "other_fields_changed": [],
+        "offset": 0,
+        "removed_chars": 72,
+        "added_chars": 0,
+        "removed_text": "Selected Section IV only; figures omitted; equations from HTML alttext.\n",
+        "added_text": "",
+        "removed_sha256": "2d1b7c85b6fa3d9e46064d3e609594d834ba315bf1be7953ab671494b24a6e91",
+        "pure_deletion": true
+      }
+    ],
+    "rendered_sha256_reported": "f40356e659cce24590d1e21326c4f55bed374e75c19c4dbf941e968c07c99437",
+    "rendered_sha256_recomputed": "f40356e659cce24590d1e21326c4f55bed374e75c19c4dbf941e968c07c99437",
+    "rendered_sha256_matches": true,
+    "exclusions_reported_by_function": [
+      {
+        "chunk_id": "sni-method:chunk:0001",
+        "prefix_sha256": "2d1b7c85b6fa3d9e46064d3e609594d834ba315bf1be7953ab671494b24a6e91",
+        "prefix_chars": 72
+      }
+    ],
+    "per_source": {
+      "sni-method": {
+        "pack_chars": 16359,
+        "rendered_chars": 16287,
+        "identical": false,
+        "offset": 0,
+        "removed_chars": 72,
+        "added_chars": 0,
+        "removed_text": "Selected Section IV only; figures omitted; equations from HTML alttext.\n",
+        "added_text": "",
+        "removed_sha256": "2d1b7c85b6fa3d9e46064d3e609594d834ba315bf1be7953ab671494b24a6e91",
+        "pure_deletion": true
+      },
+      "W4396628137": {
+        "pack_chars": 1618,
+        "rendered_chars": 1618,
+        "identical": true
+      },
+      "W4407013152": {
+        "pack_chars": 1392,
+        "rendered_chars": 1392,
+        "identical": true
+      },
+      "W4409983225": {
+        "pack_chars": 1734,
+        "rendered_chars": 1734,
+        "identical": true
+      },
+      "W7160826828": {
+        "pack_chars": 1425,
+        "rendered_chars": 1425,
+        "identical": true
+      }
+    },
+    "total_rendered_chars": 22456
+  }
+}

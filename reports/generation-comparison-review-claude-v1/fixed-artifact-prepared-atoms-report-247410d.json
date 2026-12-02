@@ -1,0 +1,512 @@
+{
+  "check": "atoms",
+  "ok": true,
+  "failures": [],
+  "warnings": [],
+  "argv": [
+    "parity_check.py",
+    "atoms",
+    "results/fixed-artifact-comparison-v1/sourcepack.json",
+    "results/fixed-artifact-comparison-v1/representations/atoms.json",
+    "--rendered-from-module",
+    "scripts/prepare_chunk_representations.py:render_source_context",
+    "--expect-largest",
+    "4",
+    "--expect-others",
+    "2",
+    "--expect-total",
+    "12",
+    "--min-evidence",
+    "1",
+    "--max-evidence",
+    "4",
+    "--unique-chunks",
+    "--max-quote-chars",
+    "800",
+    "--require-all-sources"
+  ],
+  "checker": {
+    "path": "/Users/altaiavdil/Proga/research/experiments/alien-science/upstream/reports/generation-comparison-review-claude-v1/parity_check.py",
+    "sha256": "3d91932c41d427f5c4f6ea44ca7eb66a57a2b7f6764dd7800275a91268a8236f",
+    "bytes": 101791
+  },
+  "inputs": [
+    {
+      "path": "/Users/altaiavdil/Proga/research/experiments/alien-science/upstream/results/fixed-artifact-comparison-v1/sourcepack.json",
+      "sha256": "8aae2d62fd3b56984aace30afdffbee05b45ee30497b39be5175913ec3013a75",
+      "bytes": 28214,
+      "role": "pack"
+    },
+    {
+      "path": "/Users/altaiavdil/Proga/research/experiments/alien-science/upstream/results/fixed-artifact-comparison-v1/representations/atoms.json",
+      "sha256": "3b44616f91f80cfb85ce5222dcb56902f9c73caacf465ac9980abd0630605a40",
+      "bytes": 14508,
+      "role": "records"
+    },
+    {
+      "path": "/Users/altaiavdil/Proga/research/experiments/alien-science/upstream/scripts/prepare_chunk_representations.py",
+      "sha256": "37dc68cfed98cc4ffdebd5dff45322c7195d5bbe8067ff543ce49df81eb586b6",
+      "bytes": 17984,
+      "role": "render_module"
+    }
+  ],
+  "match_mode": "rendered_from_module",
+  "match_mode_note": "quotes are matched against the output of the render function called on the pack; declared chunk ids are checked against the rendered chunks when the function returns chunks, and not checked otherwise",
+  "declared_chunk_ids_checked": true,
+  "rendered_from_module": {
+    "module": "/Users/altaiavdil/Proga/research/experiments/alien-science/upstream/scripts/prepare_chunk_representations.py",
+    "function": "render_source_context",
+    "module_sha256": "37dc68cfed98cc4ffdebd5dff45322c7195d5bbe8067ff543ce49df81eb586b6",
+    "pack_argument_mutated": false,
+    "shape": "chunks",
+    "chunk_ids_identical_and_in_order": true,
+    "chunk_differences": [
+      {
+        "chunk_id": "sni-method:chunk:0001",
+        "source_id": "sni-method",
+        "pack_chars": 3486,
+        "rendered_chars": 3414,
+        "other_fields_changed": [],
+        "offset": 0,
+        "removed_chars": 72,
+        "added_chars": 0,
+        "removed_text": "Selected Section IV only; figures omitted; equations from HTML alttext.\n",
+        "added_text": "",
+        "removed_sha256": "2d1b7c85b6fa3d9e46064d3e609594d834ba315bf1be7953ab671494b24a6e91",
+        "pure_deletion": true
+      }
+    ],
+    "rendered_sha256_reported": "f40356e659cce24590d1e21326c4f55bed374e75c19c4dbf941e968c07c99437",
+    "rendered_sha256_recomputed": "f40356e659cce24590d1e21326c4f55bed374e75c19c4dbf941e968c07c99437",
+    "rendered_sha256_matches": true,
+    "exclusions_reported_by_function": [
+      {
+        "chunk_id": "sni-method:chunk:0001",
+        "prefix_sha256": "2d1b7c85b6fa3d9e46064d3e609594d834ba315bf1be7953ab671494b24a6e91",
+        "prefix_chars": 72
+      }
+    ],
+    "per_source": {
+      "sni-method": {
+        "pack_chars": 16359,
+        "rendered_chars": 16287,
+        "identical": false,
+        "offset": 0,
+        "removed_chars": 72,
+        "added_chars": 0,
+        "removed_text": "Selected Section IV only; figures omitted; equations from HTML alttext.\n",
+        "added_text": "",
+        "removed_sha256": "2d1b7c85b6fa3d9e46064d3e609594d834ba315bf1be7953ab671494b24a6e91",
+        "pure_deletion": true
+      },
+      "W4396628137": {
+        "pack_chars": 1618,
+        "rendered_chars": 1618,
+        "identical": true
+      },
+      "W4407013152": {
+        "pack_chars": 1392,
+        "rendered_chars": 1392,
+        "identical": true
+      },
+      "W4409983225": {
+        "pack_chars": 1734,
+        "rendered_chars": 1734,
+        "identical": true
+      },
+      "W7160826828": {
+        "pack_chars": 1425,
+        "rendered_chars": 1425,
+        "identical": true
+      }
+    },
+    "total_rendered_chars": 22456
+  },
+  "rendered_view": null,
+  "exclusions": null,
+  "exclusion_violations": [],
+  "quota": {
+    "basis": "derived_largest",
+    "largest_source_by_quotable_chars": "sni-method",
+    "per_source": [
+      {
+        "source_id": "sni-method",
+        "quotable_chars": 16283,
+        "expected": 4,
+        "actual": 4,
+        "ok": true
+      },
+      {
+        "source_id": "W4396628137",
+        "quotable_chars": 1618,
+        "expected": 2,
+        "actual": 2,
+        "ok": true
+      },
+      {
+        "source_id": "W4407013152",
+        "quotable_chars": 1392,
+        "expected": 2,
+        "actual": 2,
+        "ok": true
+      },
+      {
+        "source_id": "W4409983225",
+        "quotable_chars": 1734,
+        "expected": 2,
+        "actual": 2,
+        "ok": true
+      },
+      {
+        "source_id": "W7160826828",
+        "quotable_chars": 1425,
+        "expected": 2,
+        "actual": 2,
+        "ok": true
+      }
+    ],
+    "expected_total": 12,
+    "actual_total": 12,
+    "records_not_counted_under_a_pack_source": 0,
+    "ok": true
+  },
+  "evidence_limits": {
+    "min_evidence": 1,
+    "max_evidence": 4,
+    "unique_chunks": true,
+    "max_quote_chars": 800
+  },
+  "evidence_limit_violations": [],
+  "quotable_chars_per_source": {
+    "sni-method": 16283,
+    "W4396628137": 1618,
+    "W4407013152": 1392,
+    "W4409983225": 1734,
+    "W7160826828": 1425
+  },
+  "fields": {
+    "source": "source_id",
+    "quote_candidates": [
+      "source_quote",
+      "evidence.quote"
+    ],
+    "quote_paths_used": {
+      "evidence.quote": 12
+    },
+    "id": "id",
+    "hash": "source_hash",
+    "chunk_key": "chunk_id"
+  },
+  "atom_count": 12,
+  "status_counts": {
+    "exact": 12,
+    "whitespace_normalised": 0,
+    "miss": 0,
+    "excluded_overlap": 0,
+    "missing_source_id": 0,
+    "empty_quote": 0,
+    "malformed": 0
+  },
+  "quote_count": 14,
+  "quote_status_counts": {
+    "exact": 14,
+    "whitespace_normalised": 0,
+    "miss": 0,
+    "excluded_overlap": 0,
+    "empty_quote": 0,
+    "source_id_not_in_pack": 0
+  },
+  "declared_chunk_check": {
+    "checked": 14,
+    "not_in_declared_chunk": 0
+  },
+  "exact_matches": 12,
+  "whitespace_normalised_matches": 0,
+  "excluded_overlaps": 0,
+  "not_matched": 0,
+  "unknown_source_ids": {},
+  "pack_source_ids": [
+    "sni-method",
+    "W4396628137",
+    "W4407013152",
+    "W4409983225",
+    "W7160826828"
+  ],
+  "pack_sources_without_atoms": [],
+  "per_source": {
+    "sni-method": {
+      "atoms": 4,
+      "exact": 4,
+      "whitespace_normalised": 0,
+      "miss": 0,
+      "excluded_overlap": 0,
+      "empty_quote": 0,
+      "quotes": 6,
+      "source_chars": 16287,
+      "chars_covered_exact": 427,
+      "chars_covered_exact_or_whitespace": 427,
+      "fraction_covered_exact": 0.0262,
+      "fraction_covered_exact_or_whitespace": 0.0262
+    },
+    "W4396628137": {
+      "atoms": 2,
+      "exact": 2,
+      "whitespace_normalised": 0,
+      "miss": 0,
+      "excluded_overlap": 0,
+      "empty_quote": 0,
+      "quotes": 2,
+      "source_chars": 1618,
+      "chars_covered_exact": 161,
+      "chars_covered_exact_or_whitespace": 161,
+      "fraction_covered_exact": 0.0995,
+      "fraction_covered_exact_or_whitespace": 0.0995
+    },
+    "W4407013152": {
+      "atoms": 2,
+      "exact": 2,
+      "whitespace_normalised": 0,
+      "miss": 0,
+      "excluded_overlap": 0,
+      "empty_quote": 0,
+      "quotes": 2,
+      "source_chars": 1392,
+      "chars_covered_exact": 196,
+      "chars_covered_exact_or_whitespace": 196,
+      "fraction_covered_exact": 0.1408,
+      "fraction_covered_exact_or_whitespace": 0.1408
+    },
+    "W4409983225": {
+      "atoms": 2,
+      "exact": 2,
+      "whitespace_normalised": 0,
+      "miss": 0,
+      "excluded_overlap": 0,
+      "empty_quote": 0,
+      "quotes": 2,
+      "source_chars": 1734,
+      "chars_covered_exact": 210,
+      "chars_covered_exact_or_whitespace": 210,
+      "fraction_covered_exact": 0.1211,
+      "fraction_covered_exact_or_whitespace": 0.1211
+    },
+    "W7160826828": {
+      "atoms": 2,
+      "exact": 2,
+      "whitespace_normalised": 0,
+      "miss": 0,
+      "excluded_overlap": 0,
+      "empty_quote": 0,
+      "quotes": 2,
+      "source_chars": 1425,
+      "chars_covered_exact": 217,
+      "chars_covered_exact_or_whitespace": 217,
+      "fraction_covered_exact": 0.1523,
+      "fraction_covered_exact_or_whitespace": 0.1523
+    }
+  },
+  "coverage": {
+    "pack_chars": 22456,
+    "chars_covered_exact": 1211,
+    "fraction_covered_exact": 0.0539,
+    "chars_covered_exact_or_whitespace": 1211,
+    "fraction_covered_exact_or_whitespace": 0.0539,
+    "note": "union of accepted quote spans; denominator is the matched text (pack chunk text plus the newlines joining adjacent chunks, or the rendered-view files), exclusions not subtracted"
+  },
+  "quote_chars": {
+    "min": 41,
+    "median": 92.5,
+    "max": 141,
+    "total": 1211
+  },
+  "source_hash_check": {
+    "checked": 0,
+    "mismatched": 0
+  },
+  "atoms": [
+    {
+      "record": "atoms[0]",
+      "atom_id": "sni-predictor",
+      "source_id": "sni-method",
+      "evidence_count": 2,
+      "status": "exact",
+      "quotes": [
+        {
+          "quote_chars": 41,
+          "status": "exact",
+          "chunk_id": "sni-method:chunk:0001",
+          "start": 3011,
+          "end": 3052,
+          "declared_chunk_id": "sni-method:chunk:0001",
+          "in_declared_chunk": true
+        },
+        {
+          "quote_chars": 59,
+          "status": "exact",
+          "chunk_id": "sni-method:chunk:0002",
+          "start": 3844,
+          "end": 3903,
+          "declared_chunk_id": "sni-method:chunk:0002",
+          "in_declared_chunk": true
+        }
+      ]
+    },
+    {
+      "record": "atoms[1]",
+      "atom_id": "sni-modes",
+      "source_id": "sni-method",
+      "evidence_count": 2,
+      "status": "exact",
+      "quotes": [
+        {
+          "quote_chars": 52,
+          "status": "exact",
+          "chunk_id": "sni-method:chunk:0002",
+          "start": 5620,
+          "end": 5672,
+          "declared_chunk_id": "sni-method:chunk:0002",
+          "in_declared_chunk": true
+        },
+        {
+          "quote_chars": 85,
+          "status": "exact",
+          "chunk_id": "sni-method:chunk:0003",
+          "start": 9808,
+          "end": 9893,
+          "declared_chunk_id": "sni-method:chunk:0003",
+          "in_declared_chunk": true
+        }
+      ]
+    },
+    {
+      "record": "atoms[2]",
+      "atom_id": "sni-sampling",
+      "source_id": "sni-method",
+      "evidence_count": 1,
+      "status": "exact",
+      "quote_chars": 101,
+      "chunk_id": "sni-method:chunk:0003",
+      "start": 7917,
+      "end": 8018,
+      "declared_chunk_id": "sni-method:chunk:0003",
+      "in_declared_chunk": true
+    },
+    {
+      "record": "atoms[3]",
+      "atom_id": "sni-bound",
+      "source_id": "sni-method",
+      "evidence_count": 1,
+      "status": "exact",
+      "quote_chars": 89,
+      "chunk_id": "sni-method:chunk:0005",
+      "start": 14600,
+      "end": 14689,
+      "declared_chunk_id": "sni-method:chunk:0005",
+      "in_declared_chunk": true
+    },
+    {
+      "record": "atoms[4]",
+      "atom_id": "sat-idea",
+      "source_id": "W4409983225",
+      "evidence_count": 1,
+      "status": "exact",
+      "quote_chars": 109,
+      "chunk_id": "W4409983225:chunk:0001",
+      "start": 1169,
+      "end": 1278,
+      "declared_chunk_id": "W4409983225:chunk:0001",
+      "in_declared_chunk": true
+    },
+    {
+      "record": "atoms[5]",
+      "atom_id": "sat-online",
+      "source_id": "W4409983225",
+      "evidence_count": 1,
+      "status": "exact",
+      "quote_chars": 101,
+      "chunk_id": "W4409983225:chunk:0001",
+      "start": 1359,
+      "end": 1460,
+      "declared_chunk_id": "W4409983225:chunk:0001",
+      "in_declared_chunk": true
+    },
+    {
+      "record": "atoms[6]",
+      "atom_id": "fresh-cache",
+      "source_id": "W4396628137",
+      "evidence_count": 1,
+      "status": "exact",
+      "quote_chars": 101,
+      "chunk_id": "W4396628137:chunk:0001",
+      "start": 834,
+      "end": 935,
+      "declared_chunk_id": "W4396628137:chunk:0001",
+      "in_declared_chunk": true
+    },
+    {
+      "record": "atoms[7]",
+      "atom_id": "fresh-policy",
+      "source_id": "W4396628137",
+      "evidence_count": 1,
+      "status": "exact",
+      "quote_chars": 60,
+      "chunk_id": "W4396628137:chunk:0001",
+      "start": 1055,
+      "end": 1115,
+      "declared_chunk_id": "W4396628137:chunk:0001",
+      "in_declared_chunk": true
+    },
+    {
+      "record": "atoms[8]",
+      "atom_id": "sift-channel",
+      "source_id": "W7160826828",
+      "evidence_count": 1,
+      "status": "exact",
+      "quote_chars": 76,
+      "chunk_id": "W7160826828:chunk:0001",
+      "start": 873,
+      "end": 949,
+      "declared_chunk_id": "W7160826828:chunk:0001",
+      "in_declared_chunk": true
+    },
+    {
+      "record": "atoms[9]",
+      "atom_id": "sift-components",
+      "source_id": "W7160826828",
+      "evidence_count": 1,
+      "status": "exact",
+      "quote_chars": 141,
+      "chunk_id": "W7160826828:chunk:0001",
+      "start": 1058,
+      "end": 1199,
+      "declared_chunk_id": "W7160826828:chunk:0001",
+      "in_declared_chunk": true
+    },
+    {
+      "record": "atoms[10]",
+      "atom_id": "sancus-skip",
+      "source_id": "W4407013152",
+      "evidence_count": 1,
+      "status": "exact",
+      "quote_chars": 100,
+      "chunk_id": "W4407013152:chunk:0001",
+      "start": 556,
+      "end": 656,
+      "declared_chunk_id": "W4407013152:chunk:0001",
+      "in_declared_chunk": true
+    },
+    {
+      "record": "atoms[11]",
+      "atom_id": "sancusq-quant",
+      "source_id": "W4407013152",
+      "evidence_count": 1,
+      "status": "exact",
+      "quote_chars": 96,
+      "chunk_id": "W4407013152:chunk:0001",
+      "start": 853,
+      "end": 949,
+      "declared_chunk_id": "W4407013152:chunk:0001",
+      "in_declared_chunk": true
+    }
+  ]
+}

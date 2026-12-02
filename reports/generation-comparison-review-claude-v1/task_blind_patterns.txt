@@ -1,0 +1,28 @@
+# Task-blindness patterns for preparation prompts (parity_check.py prep-prompts).
+# One Python regex per line, case-insensitive. Blank lines and '#' lines ignored.
+# Scanned ONLY in the instruction part of each preparation prompt, i.e. the text
+# before the source marker. The source text itself legitimately contains words
+# such as "baseline" and "accuracy", so it is not scanned with this list.
+\bhold(s|ing)?\b
+\bbaseline
+\bDSL\b
+\bAST\b
+\bgrammar\b
+\bCora\b
+\bGCN\b
+closed[\s-]+loop
+\bestimator
+\bcandidate
+\bprogram
+\bepoch
+\bseed
+\baccurac
+\bbenchmark
+\bpartition
+\bextrapolat
+\bpredict
+\bstale
+\bsynchroni[sz]
+\bhidden[\s-]+state
+\bfalsifier
+\bhypothes[ie]s

@@ -1,0 +1,31 @@
+# Version 2 of the campaign-2 preparation-prompt requirement list, built from the
+# validator at commit 78875a6 (scripts/prepare_matched_representations.py
+# validate_atoms / validate_distillations / _evidence / _bounded_result and
+# scripts/prepare_chunk_representations.py _rebound). One line per ENFORCED rule.
+# Version 1 is kept unchanged because an earlier receipt binds it; its pattern
+# for "unique chunk IDs" was too loose and matched unrelated text.
+# Format:  label :: case-insensitive regex searched in the instruction text only.
+top-level object with exactly the one requested key :: (exactly\s+the\s+one\s+requested\s+key|exactly\s+one\s+top-level\s+key)
+top-level key named and shown as an array :: \{"(atoms|distillations)":\[
+exactly 12 records :: exactly\s+12\b
+per-source quota given by source ID :: quotas?\s*\{'[^}]+\}
+record keys exactly as listed (no extra keys) :: each\s+has\s+exactly\s+id,\s*source_id
+return only JSON :: return\s+only\s+JSON
+record id unique :: \bid\s+values\s+must\s+be\s+unique|\bIDs?\s+must\s+be\s+unique|unique\s+(record\s+)?IDs?\b
+record id nonempty string, at most 100 characters :: \bids?\b.{0,80}nonempty.{0,60}100\s+characters|\bids?\b.{0,40}nonempty\s+and\s+<=\s*100
+source_id must be one of the listed sources :: source_id\s+must\s+be\s+one\s+of
+main text (statement/summary) nonempty :: (statement|summary)\S*\s+values\s+must\s+be\s+nonempty|(statements?|summar(y|ies))\s+(are|must\s+be)\s+nonempty
+main text at most 2400 characters :: 2400\s+characters
+lists are arrays of at most 8 items (empty allowed) :: (zero|0)\s*(to|–|-)\s*(eight|8)\b|(at\s+most|up\s+to|no\s+more\s+than)\s+(eight|8)\s+(nonempty\s+)?(strings|items|entries)
+list items nonempty strings, at most 800 characters :: nonempty\s+strings?,?\s+at\s+most\s+800\s+characters|list\s+item\s+a\s+nonempty\s+string\s+<=\s*800
+evidence is an array of 1 to 4 entries :: (one|1)\s*(to|–|-)\s*(four|4)\b
+evidence entries are objects with chunk_id and quote :: objects\s+with\s+exactly\s+chunk_id\s+and\s+quote
+chunk_id distinct within a record (no second quote from the same chunk) :: chunk_id\s+must\s+be\s+(distinct|unique)|do\s+not\s+repeat\s+a\s+chunk|(unique|distinct)\s+chunk[\s_]?ids?
+chunk_id must be a supplied chunk :: must\s+occur\s+in\s+SOURCE\s+EXCERPTS|chunk_id\s+must\s+(be|name)\s+(one\s+of\s+)?(the\s+)?(supplied|listed|given)
+chunk must belong to the record's source_id :: belong\s+to\s+the\s+record'?s\s+source_id
+quote nonempty :: quote\s+must\s+be\s+a\s+nonempty|nonempty\s+(exact\s+)?quotes?
+quote an exact substring of the declared chunk :: exact\s+substring\s+of\s+that\s+chunk
+quote at most 800 characters :: at\s+most\s+800\s+characters|<=\s*800\s+characters
+hard cap 24000 bytes on the validated result :: 24000
+hard cap is measured after the validator adds metadata :: validator\s+adds\s+metadata
+soft target 18000 bytes of raw output :: 18000
